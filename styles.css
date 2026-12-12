@@ -958,7 +958,7 @@ a.social-pill:hover {
 .footer-bottom {
   border-top: 1px solid var(--navy-border);
   min-height: 58px;
-  padding: 14px 0;
+  padding: 16px 160px 20px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1247,6 +1247,14 @@ a.social-pill:hover {
 }
 
 @media (max-width: 680px) {
+  .footer {
+    padding-bottom: 76px;
+  }
+
+  .footer-bottom {
+    padding-right: 0;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -2299,38 +2307,48 @@ a.social-pill:hover {
   }
 }
 
-@media (max-width: 440px) {
+@media (max-width: 520px) {
+  .proof-inner i {
+    display: none;
+  }
+
+  .proof-inner div {
+    gap: 8px 14px;
+  }
+
   .hero-art {
-    height: 300px;
+    height: 320px;
   }
 
   .art-core {
-    width: 128px;
-    height: 128px;
-    border-radius: 28px;
+    width: 116px;
+    height: 116px;
+    border-radius: 26px;
   }
 
   .core-symbol {
-    font-size: 54px;
+    font-size: 50px;
   }
 
   .float-card {
     padding: 8px 10px;
+    gap: 8px;
   }
 
   .card-ai {
-    top: 18px;
+    top: 14px;
     left: 10px;
   }
 
   .card-code {
-    top: 118px;
-    right: 8px;
+    top: 14px;
+    right: 10px;
   }
 
   .card-data {
-    bottom: 18px;
-    left: 10px;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .process-grid {

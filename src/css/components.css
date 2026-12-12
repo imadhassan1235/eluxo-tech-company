@@ -615,7 +615,7 @@ a.social-pill:hover {
 .footer-bottom {
   border-top: 1px solid var(--navy-border);
   min-height: 58px;
-  padding: 14px 0;
+  padding: 16px 160px 20px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -904,6 +904,14 @@ a.social-pill:hover {
 }
 
 @media (max-width: 680px) {
+  .footer {
+    padding-bottom: 76px;
+  }
+
+  .footer-bottom {
+    padding-right: 0;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 28px;
