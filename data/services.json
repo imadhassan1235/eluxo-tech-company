@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "ai-integration",
+    "number": "01",
+    "category": "AI & Engineering",
+    "icon": "✳",
+    "name": "AI Integration",
+    "shortDesc": "Embed reliable large language models, search and classification directly into your existing software and internal tools.",
+    "navDesc": "Connect LLMs & AI APIs into your systems"
+  },
+  {
+    "slug": "ai-automation",
+    "number": "02",
+    "category": "AI & Engineering",
+    "icon": "⚡",
+    "name": "AI Automation",
+    "shortDesc": "Automate repetitive admin, document triage, CRM updates and multi-step operational workflows with human-in-the-loop safeguards.",
+    "navDesc": "Eliminate manual data entry & admin"
+  },
+  {
+    "slug": "web-development",
+    "number": "03",
+    "category": "Software & Products",
+    "icon": "⌘",
+    "name": "Web Development",
+    "shortDesc": "Fast, accessible, conversion-focused websites, client portals and custom web applications built for UK businesses.",
+    "navDesc": "Websites, web apps & client portals"
+  },
+  {
+    "slug": "app-development",
+    "number": "04",
+    "category": "Software & Products",
+    "icon": "◻",
+    "name": "App Development",
+    "shortDesc": "Cross-platform mobile and internal web applications engineered for clarity, offline resilience and clean API integration.",
+    "navDesc": "iOS, Android & cross-platform apps"
+  },
+  {
+    "slug": "chatbot-development",
+    "number": "05",
+    "category": "AI & Engineering",
+    "icon": "💬",
+    "name": "Chatbot Development",
+    "shortDesc": "Knowledge-grounded AI assistants for web, WhatsApp and customer support that qualify leads and escalate cleanly to humans.",
+    "navDesc": "Support & lead-capture AI assistants"
+  },
+  {
+    "slug": "seo",
+    "number": "06",
+    "category": "Growth & Visibility",
+    "icon": "↗",
+    "name": "SEO",
+    "shortDesc": "Technical SEO, Core Web Vitals optimisation, structured schema and search-led content architecture that compounds organic traffic.",
+    "navDesc": "Technical SEO & organic search growth"
+  },
+  {
+    "slug": "social-media-management",
+    "number": "07",
+    "category": "Growth & Visibility",
+    "icon": "◎",
+    "name": "Social Media Management",
+    "shortDesc": "Consistent B2B and B2C content calendars, creative production, community engagement and transparent monthly reporting.",
+    "navDesc": "Content strategy, publishing & growth"
+  },
+  {
+    "slug": "digital-marketing",
+    "number": "08",
+    "category": "Growth & Visibility",
+    "icon": "◈",
+    "name": "Digital Marketing",
+    "shortDesc": "Targeted paid search, paid social, landing page optimisation and full-funnel analytics focused on measurable UK lead generation.",
+    "navDesc": "Paid media, funnels & conversion"
+  }
+]

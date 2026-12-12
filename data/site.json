@@ -1,0 +1,82 @@
+{
+  "company": {
+    "name": "Eluxo",
+    "legalName": "Eluxo [Legal Entity Name — Pending Registration]",
+    "tagline": "Digital, Software & AI Solutions",
+    "shortDescription": "Remote UK technology partner building websites, custom software, AI automations and digital growth systems.",
+    "email": "shahzaibnisar23@gmail.com",
+    "phone": "+44 7756 393269",
+    "phoneHref": "tel:+447756393269",
+    "whatsappNumber": "447756393269",
+    "whatsappHref": "https://wa.me/447756393269?text=Hello%20Eluxo%2C%20I%27d%20like%20to%20discuss%20a%20project.",
+    "operatingModel": "Remote-first online technology company serving businesses across the UK",
+    "registeredOffice": "[Registered Office Address — Pending UK Confirmation]",
+    "companyNumber": "[Companies House Number — Pending Registration]",
+    "businessHours": "Monday – Friday, 09:00 – 18:00 GMT/BST (Remote UK hours)",
+    "bookingUrl": "https://cal.com/eluxo-consultation-placeholder",
+    "bookingConfigured": false,
+    "siteUrl": "https://eluxo.co.uk"
+  },
+  "social": [
+    { "label": "LinkedIn", "url": "", "placeholder": true },
+    { "label": "X (Twitter)", "url": "", "placeholder": true },
+    { "label": "GitHub", "url": "", "placeholder": true }
+  ],
+  "announcement": "Remote online technology team serving businesses across the UK · +44 7756 393269",
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Services", "href": "/services/", "hasDropdown": true },
+    { "label": "Portfolio", "href": "/portfolio/" },
+    { "label": "Pricing", "href": "/pricing/" },
+    { "label": "Process", "href": "/process/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Blog", "href": "/blog/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
+  "footerColumns": {
+    "company": [
+      { "label": "About Us", "href": "/about/" },
+      { "label": "Our Process", "href": "/process/" },
+      { "label": "Portfolio", "href": "/portfolio/" },
+      { "label": "Pricing & Packages", "href": "/pricing/" },
+      { "label": "Blog & Insights", "href": "/blog/" },
+      { "label": "FAQ", "href": "/faq/" },
+      { "label": "Careers", "href": "/careers/" },
+      { "label": "Contact Us", "href": "/contact/" },
+      { "label": "Get a Quote", "href": "/quote/" }
+    ],
+    "legal": [
+      { "label": "Privacy Policy", "href": "/privacy-policy/" },
+      { "label": "Cookie Policy", "href": "/cookie-policy/" },
+      { "label": "Terms of Service", "href": "/terms-of-service/" },
+      { "label": "Accessibility Statement", "href": "/accessibility-statement/" }
+    ]
+  },
+  "clientLogosPlaceholder": [
+    { "name": "[Client Partner 01]", "sector": "Recruitment" },
+    { "name": "[Client Partner 02]", "sector": "Wholesale" },
+    { "name": "[Client Partner 03]", "sector": "Professional Services" },
+    { "name": "[Client Partner 04]", "sector": "E-commerce" },
+    { "name": "[Client Partner 05]", "sector": "SaaS & Tech" }
+  ],
+  "testimonialsPlaceholder": [
+    {
+      "quote": "[Placeholder testimonial — To be replaced with a verified UK client quote upon project completion and permission.]",
+      "author": "[Client Name — Placeholder]",
+      "role": "Operations Director, [UK Logistics Client]",
+      "service": "AI Automation & Integration"
+    },
+    {
+      "quote": "[Placeholder testimonial — To be replaced with a verified client review covering web engineering, communication and delivery.]",
+      "author": "[Client Name — Placeholder]",
+      "role": "Founder, [UK Consultancy Client]",
+      "service": "Web Development & SEO"
+    },
+    {
+      "quote": "[Placeholder testimonial — Reserved for verified feedback on custom software, chatbot deployment and ongoing support.]",
+      "author": "[Client Name — Placeholder]",
+      "role": "Managing Partner, [UK Services Firm]",
+      "service": "Chatbot & App Development"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+:root {
+  /* Core brand & surface palette */
+  --ink: #111827;
+  --ink-2: #1f2937;
+  --navy: #0b1220;
+  --navy-card: #172033;
+  --navy-border: #243044;
+  --slate-border: #334155;
+
+  /* Muted text tokens (WCAG 2.2 AA calibrated) */
+  --muted: #475569;        /* >= 7.4:1 on #fff, >= 7.1:1 on #f8fafc */
+  --muted-soft: #526075;   /* >= 5.7:1 on #fff */
+  --muted-dark: #94a3b8;   /* >= 6.8:1 on #111827, >= 7.1:1 on #0b1220 */
+  --text-light: #cbd5e1;
+
+  /* Brand lime tokens */
+  --lime: #a3e635;
+  --lime-hover: #bef264;
+  --lime-dark: #84cc16;
+  --lime-display: #65a30d; /* >= 3.1:1 large bold text on light */
+  --lime-text: #4d7c0f;    /* >= 5.1:1 normal text on light */
+  --lime-tint: #f0f9dc;
+  --lime-tint-2: #ecfccb;
+
+  /* Light surfaces */
+  --paper: #f8fafc;
+  --line: #e2e8f0;
+  --line-soft: #eef2f7;
+  --white: #ffffff;
+
+  /* Typography */
+  --font: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --display: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout & elevation */
+  --container-max: 1160px;
+  --header-height: 78px;
+  --radius-sm: 7px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-card: 0 14px 40px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.18);
+  --focus-ring: 2px solid #4d7c0f;
+  --focus-ring-dark: 2px solid #a3e635;
+}
