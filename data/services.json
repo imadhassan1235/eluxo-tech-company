@@ -5,8 +5,38 @@
     "category": "AI & Engineering",
     "icon": "✳",
     "name": "AI Integration",
-    "shortDesc": "Embed reliable large language models, search and classification directly into your existing software and internal tools.",
-    "navDesc": "Connect LLMs & AI APIs into your systems"
+    "shortDesc": "Custom LLM and API integrations into your existing business tools, CRMs and workflows—from prompt engineering and RAG setup to production deployment.",
+    "navDesc": "Custom LLM, RAG & API integrations",
+    "pricing": "From £800",
+    "pricingNote": "Project-based GBP quote after scoping",
+    "heroLead": "Embed reliable large language models, retrieval-augmented generation (RAG) and intelligent classification directly inside your existing software, CRM and internal workflows.",
+    "overview": [
+      "Adopting AI should not mean replacing the software your team already relies on. We connect production-grade LLMs directly into your databases, CRMs, helpdesks and internal dashboards via clean APIs and webhooks.",
+      "Drawing from our own multi-marketplace e-commerce operations, we build AI integrations with strict input validation, predictable structured JSON outputs, cost controls and measurable accuracy."
+    ],
+    "benefits": [
+      "Connect OpenAI or Claude models directly to your live business data without manual copy-pasting",
+      "Ground responses in your verified company documents via RAG to reduce hallucinations",
+      "Standardise unstructured emails, support tickets and product data into clean CRM records",
+      "Built with rate limits, error handling and fallback logic for production reliability"
+    ],
+    "deliverables": [
+      "Architecture & API feasibility audit",
+      "Custom prompt engineering & structured output schemas",
+      "Knowledge base / RAG pipeline setup",
+      "Production REST API / webhook integration & monitoring"
+    ],
+    "tools": ["OpenAI", "Claude", "Python", "Node.js", "REST APIs", "Webhooks"],
+    "faqs": [
+      {
+        "q": "Which AI models do you integrate?",
+        "a": "We primarily work with OpenAI and Anthropic Claude APIs, selecting the right model tier per task to balance reasoning quality, latency and API cost."
+      },
+      {
+        "q": "Will our business data be used to train public models?",
+        "a": "No. Commercial API integrations via OpenAI and Claude do not use API payloads to train public models by default, and we configure data-minimisation safeguards."
+      }
+    ]
   },
   {
     "slug": "ai-automation",
@@ -14,8 +44,38 @@
     "category": "AI & Engineering",
     "icon": "⚡",
     "name": "AI Automation",
-    "shortDesc": "Automate repetitive admin, document triage, CRM updates and multi-step operational workflows with human-in-the-loop safeguards.",
-    "navDesc": "Eliminate manual data entry & admin"
+    "shortDesc": "End-to-end workflow automation for lead capture, CRM syncing, follow-ups, reporting and daily operations tasks.",
+    "navDesc": "Workflow automation, CRM sync & ops",
+    "pricing": "From £600 (Setup) / From £250/mo (Maintenance)",
+    "pricingNote": "Setup plus optional monthly monitoring & maintenance",
+    "heroLead": "Eliminate repetitive manual admin by connecting your forms, inbox, CRM, spreadsheets and operational tools into reliable, automated pipelines.",
+    "overview": [
+      "Growing teams lose hours every week moving leads between forms, spreadsheets, CRMs and Slack or email. We design fault-tolerant automations that route, enrich, summarise and sync data automatically.",
+      "Whether your workflow runs on n8n, Make, Zapier or custom webhook services, we add human-in-the-loop checkpoints and error alerts so nothing silently fails."
+    ],
+    "benefits": [
+      "Instant lead routing and personalised follow-up sequences within seconds of an enquiry",
+      "Automatic two-way syncing between HubSpot, Airtable, spreadsheets and billing tools",
+      "AI-assisted document triage, order summaries and daily operational digests",
+      "Clear audit logs, retry handling and failure notifications"
+    ],
+    "deliverables": [
+      "Current workflow mapping & bottleneck audit",
+      "Automated pipelines in n8n, Make, Zapier or custom scripts",
+      "CRM & database mapping (HubSpot, Airtable, webhooks)",
+      "Runbook documentation & optional monthly maintenance"
+    ],
+    "tools": ["n8n", "Make", "Zapier", "OpenAI", "Webhooks", "HubSpot", "Airtable"],
+    "faqs": [
+      {
+        "q": "Do you build on n8n, Make or Zapier?",
+        "a": "Yes. We recommend the platform that best fits your budget, data privacy needs and complexity—using n8n for self-hosted/high-volume control or Make and Zapier for rapid SaaS integrations."
+      },
+      {
+        "q": "What does the £250/mo maintenance cover?",
+        "a": "Ongoing monitoring, API/webhook updates when third-party tools change, error resolution and minor workflow refinements."
+      }
+    ]
   },
   {
     "slug": "web-development",
@@ -23,8 +83,38 @@
     "category": "Software & Products",
     "icon": "⌘",
     "name": "Web Development",
-    "shortDesc": "Fast, accessible, conversion-focused websites, client portals and custom web applications built for UK businesses.",
-    "navDesc": "Websites, web apps & client portals"
+    "shortDesc": "Fast, responsive, SEO-ready business websites, landing pages and custom web applications built for conversions.",
+    "navDesc": "Next.js, React websites & web apps",
+    "pricing": "From £700",
+    "pricingNote": "Focused business sites from £700; custom web apps scoped in GBP",
+    "heroLead": "Conversion-focused websites, high-speed landing pages and custom web applications engineered with clean code, accessibility and technical SEO built in.",
+    "overview": [
+      "Your website is often the first commercial touchpoint a UK or international buyer evaluates. We build responsive, accessible web experiences that load quickly on mobile and convert visitors into qualified enquiries.",
+      "From crisp marketing websites to authenticated client portals and custom dashboards, every build follows modern semantic standards and clean deployment pipelines."
+    ],
+    "benefits": [
+      "Clean, responsive layouts tested across mobile, tablet and desktop viewports",
+      "Technical SEO structure, metadata, schema markup and Core Web Vitals focus",
+      "Conversion-optimised enquiry forms, tracking and CRM/webhook readiness",
+      "Maintainable modern codebase in Next.js, React, TypeScript, Tailwind CSS and Node.js"
+    ],
+    "deliverables": [
+      "UI/UX page structure & responsive frontend build",
+      "Technical SEO, Open Graph & structured schema setup",
+      "Contact/lead capture integration & spam protection",
+      "Deployment, analytics consent wiring & handover guide"
+    ],
+    "tools": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js"],
+    "faqs": [
+      {
+        "q": "Will my website be mobile-friendly and SEO-ready?",
+        "a": "Yes. Every site is built mobile-first with semantic HTML, clean URL structure, meta tags, XML sitemaps and fast asset delivery."
+      },
+      {
+        "q": "Can you redesign an existing website without losing search rankings?",
+        "a": "Yes. We map existing URLs, preserve metadata and set up proper 301 redirects before launch."
+      }
+    ]
   },
   {
     "slug": "app-development",
@@ -32,8 +122,38 @@
     "category": "Software & Products",
     "icon": "◻",
     "name": "App Development",
-    "shortDesc": "Cross-platform mobile and internal web applications engineered for clarity, offline resilience and clean API integration.",
-    "navDesc": "iOS, Android & cross-platform apps"
+    "shortDesc": "Cross-platform iOS & Android apps (MVP to full release) with backend APIs, authentication and scalable databases.",
+    "navDesc": "iOS & Android cross-platform apps",
+    "pricing": "From £2,500",
+    "pricingNote": "MVP builds from £2,500; full releases scoped after discovery",
+    "heroLead": "Cross-platform iOS and Android applications engineered from MVP to App Store and Google Play release—complete with secure authentication and backend APIs.",
+    "overview": [
+      "Building separate native codebases doubles cost and slows iteration. We use React Native and Flutter paired with Node.js and PostgreSQL, Firebase or Supabase to ship reliable iOS and Android apps from one unified roadmap.",
+      "We help founders prioritise core MVP features first so you can validate with real users faster without sacrificing backend security."
+    ],
+    "benefits": [
+      "Single cross-platform codebase for iOS and Android to reduce build and maintenance costs",
+      "Secure user authentication, role-based access and cloud database architecture",
+      "Clean REST/GraphQL APIs and real-time data syncing",
+      "End-to-end support from prototype and QA to store submission"
+    ],
+    "deliverables": [
+      "Technical specification & data model design",
+      "Cross-platform iOS & Android app build",
+      "Backend APIs, auth & database setup (PostgreSQL / Firebase / Supabase)",
+      "TestFlight / internal testing builds & store release preparation"
+    ],
+    "tools": ["React Native", "Flutter", "Node.js", "PostgreSQL", "Firebase", "Supabase"],
+    "faqs": [
+      {
+        "q": "Do you handle both the mobile app and the backend?",
+        "a": "Yes. We build both the cross-platform mobile frontend and the backend APIs, authentication and database layer."
+      },
+      {
+        "q": "Can we start with an MVP and expand later?",
+        "a": "Yes—that is our recommended approach. We scope a lean, usable first version so you can launch quickly and add features based on real user feedback."
+      }
+    ]
   },
   {
     "slug": "chatbot-development",
@@ -41,8 +161,38 @@
     "category": "AI & Engineering",
     "icon": "💬",
     "name": "Chatbot Development",
-    "shortDesc": "Knowledge-grounded AI assistants for web, WhatsApp and customer support that qualify leads and escalate cleanly to humans.",
-    "navDesc": "Support & lead-capture AI assistants"
+    "shortDesc": "Custom AI support and lead-qualification chatbots trained on your business knowledge for web and messaging channels.",
+    "navDesc": "24/7 AI support & lead chatbots",
+    "pricing": "From £500 (Setup) / From £150/mo (Support)",
+    "pricingNote": "Setup plus optional monthly knowledge updates & support",
+    "heroLead": "Deploy 24/7 knowledge-grounded AI assistants on your website and WhatsApp to answer customer questions, qualify leads and escalate cleanly to your team.",
+    "overview": [
+      "Modern customers expect fast answers outside 9-to-5 hours. We build custom chatbots grounded exclusively in your policies, pricing, FAQs and product catalogues so visitors receive accurate, brand-safe answers around the clock.",
+      "Beyond answering questions, our assistants capture structured lead details, book consultations and trigger CRM notifications automatically."
+    ],
+    "benefits": [
+      "24/7 instant responses across website chat widgets and WhatsApp Business API",
+      "Lead qualification questions that capture name, service need and budget before handover",
+      "Knowledge-grounded RAG responses with clear human-escalation triggers",
+      "Reduced support inbox load for repetitive pre-sale and order queries"
+    ],
+    "deliverables": [
+      "Conversation flow & escalation design",
+      "Knowledge base ingestion (FAQs, docs, product info)",
+      "Web widget and/or WhatsApp API deployment",
+      "CRM / email lead notification integration"
+    ],
+    "tools": ["OpenAI / RAG", "Voiceflow", "Botpress", "WhatsApp API", "Node.js", "Python"],
+    "faqs": [
+      {
+        "q": "Can the chatbot escalate to a real person?",
+        "a": "Yes. Whenever a user requests a human or asks a question outside the approved knowledge base, the bot collects their details and hands over to your team."
+      },
+      {
+        "q": "Can you connect it to WhatsApp as well as our website?",
+        "a": "Yes. We support both embedded website chat widgets and WhatsApp Business API workflows."
+      }
+    ]
   },
   {
     "slug": "seo",
@@ -50,8 +200,38 @@
     "category": "Growth & Visibility",
     "icon": "↗",
     "name": "SEO",
-    "shortDesc": "Technical SEO, Core Web Vitals optimisation, structured schema and search-led content architecture that compounds organic traffic.",
-    "navDesc": "Technical SEO & organic search growth"
+    "shortDesc": "Technical SEO fixes, on-page optimisation, keyword strategy for UK, US and global markets, and monthly progress tracking.",
+    "navDesc": "Technical SEO & search growth",
+    "pricing": "From £400/mo",
+    "pricingNote": "Monthly retainer focused on measurable organic growth",
+    "heroLead": "Strengthen your search foundations with technical SEO fixes, commercial keyword architecture and transparent GA4 and Search Console reporting for UK, US and global markets.",
+    "overview": [
+      "Paid ads stop the moment spend pauses; strong technical and content SEO compounds over time. We audit crawlability, page speed, indexing, internal linking and search intent to turn your website into a reliable organic acquisition channel.",
+      "Having competed in high-intent UK and US search environments since 2022, we focus on keywords that bring commercial enquiries—not vanity traffic."
+    ],
+    "benefits": [
+      "Resolve technical crawl errors, broken links, slow pages and indexing bottlenecks",
+      "Target high-intent UK, US and global commercial keywords",
+      "Optimise page structure, headings, metadata and JSON-LD schema markup",
+      "Clear monthly reporting tied directly to Google Search Console and GA4"
+    ],
+    "deliverables": [
+      "Full technical & on-page SEO audit",
+      "Keyword & search-intent mapping for core service/product pages",
+      "On-page metadata, schema & Core Web Vitals improvements",
+      "Monthly Google Search Console & GA4 progress report"
+    ],
+    "tools": ["Google Search Console", "GA4", "Ahrefs", "SEMrush"],
+    "faqs": [
+      {
+        "q": "How long does SEO take to show results?",
+        "a": "Technical fixes can improve indexing within weeks, while competitive keyword rankings typically compound over 3 to 6 months depending on domain history and market competition."
+      },
+      {
+        "q": "Do you cover local UK SEO as well as US/global search?",
+        "a": "Yes. We structure regional keyword targeting, hreflang/locale signals and Google Business Profile alignment for UK, US or international audiences."
+      }
+    ]
   },
   {
     "slug": "social-media-management",
@@ -59,8 +239,38 @@
     "category": "Growth & Visibility",
     "icon": "◎",
     "name": "Social Media Management",
-    "shortDesc": "Consistent B2B and B2C content calendars, creative production, community engagement and transparent monthly reporting.",
-    "navDesc": "Content strategy, publishing & growth"
+    "shortDesc": "Content planning, branded creatives, short-form posts, copywriting, scheduling and monthly reporting.",
+    "navDesc": "Content planning, creatives & publishing",
+    "pricing": "From £350/mo",
+    "pricingNote": "Monthly content creation, scheduling & reporting",
+    "heroLead": "Build a consistent, credible brand presence across LinkedIn, Instagram and Meta channels with structured content calendars, branded creatives and clear monthly insights.",
+    "overview": [
+      "Inconsistent posting makes even strong businesses look inactive. We take content planning, design, copywriting and scheduling off your plate while keeping every post aligned with your brand voice and commercial offers.",
+      "Every monthly cycle includes performance review so we double down on the formats that drive real profile visits, saves and enquiries."
+    ],
+    "benefits": [
+      "Cohesive branded templates and visual identity across posts and carousels",
+      "Clear B2B and consumer copywriting tailored for UK and US audiences",
+      "Consistent weekly publishing schedule managed end-to-end",
+      "Monthly analytics review covering reach, engagement and link clicks"
+    ],
+    "deliverables": [
+      "Monthly content calendar & topic pillars",
+      "Branded social creatives & short-form post graphics",
+      "Caption copywriting, hashtag & CTA optimisation",
+      "Scheduled publishing & monthly performance summary"
+    ],
+    "tools": ["Meta Business Suite", "LinkedIn", "Canva", "Figma"],
+    "faqs": [
+      {
+        "q": "Do we approve posts before they go live?",
+        "a": "Yes. We prepare each monthly content calendar in advance for your review and approval before scheduling."
+      },
+      {
+        "q": "Which platforms do you manage?",
+        "a": "Our core retainers focus on LinkedIn, Instagram and Facebook via Meta Business Suite, tailored to where your buyers are active."
+      }
+    ]
   },
   {
     "slug": "digital-marketing",
@@ -68,7 +278,37 @@
     "category": "Growth & Visibility",
     "icon": "◈",
     "name": "Digital Marketing",
-    "shortDesc": "Targeted paid search, paid social, landing page optimisation and full-funnel analytics focused on measurable UK lead generation.",
-    "navDesc": "Paid media, funnels & conversion"
+    "shortDesc": "Paid acquisition campaigns (Google & Meta Ads), conversion tracking, landing/funnel optimisation and lead reporting.",
+    "navDesc": "Google & Meta Ads, funnels & tracking",
+    "pricing": "From £500/mo (excluding ad spend)",
+    "pricingNote": "Campaign management fee; ad spend billed directly to your ad accounts",
+    "heroLead": "Drive qualified traffic and measurable leads with structured Google Ads and Meta Ads campaigns backed by server-ready conversion tracking and landing page optimisation.",
+    "overview": [
+      "Paid advertising without proper conversion tracking wastes budget quickly. We set up clean Google Tag Manager and GA4 event tracking first, then structure targeted Google Search and Meta campaigns focused on cost-per-lead and return on ad spend.",
+      "Because we also handle web development and AI automation, we can optimise the landing page and automate instant lead follow-ups as part of the same funnel."
+    ],
+    "benefits": [
+      "Transparent campaign management in your own Google Ads and Meta Ads accounts",
+      "Accurate conversion tracking via Google Tag Manager and GA4",
+      "Landing page and funnel recommendations built to lift conversion rates",
+      "Clear monthly reporting on spend, clicks, leads and cost per acquisition"
+    ],
+    "deliverables": [
+      "Ad account audit & GTM / GA4 conversion tracking setup",
+      "Campaign structure, keyword/audience targeting & ad copy",
+      "Landing page / funnel conversion review & A/B suggestions",
+      "Ongoing bid optimisation & monthly lead reporting"
+    ],
+    "tools": ["Google Ads", "Meta Ads", "Google Tag Manager", "GA4"],
+    "faqs": [
+      {
+        "q": "Is ad spend included in the £500/mo management fee?",
+        "a": "No. Your media budget is paid directly to Google or Meta from your own ad account so you maintain 100% ownership and billing visibility."
+      },
+      {
+        "q": "Can you build dedicated landing pages for our ad campaigns?",
+        "a": "Yes. We can pair Digital Marketing with Web Development to build fast, high-converting campaign landing pages."
+      }
+    ]
   }
 ]

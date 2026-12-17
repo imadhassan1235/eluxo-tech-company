@@ -1,47 +1,51 @@
 {
   "company": {
     "name": "Eluxo",
-    "legalName": "Eluxo [Legal Entity Name — Pending Registration]",
+    "legalName": "Shazram Limited",
+    "companyNumber": "14385431",
+    "incorporated": "September 2022",
+    "trademarkYear": "2024",
     "tagline": "Digital, Software & AI Solutions",
-    "shortDescription": "Remote UK technology partner building websites, custom software, AI automations and digital growth systems.",
+    "shortDescription": "A flagship UK brand of Shazram Limited (Company No. 14385431), building practical AI integrations, custom software, automations and digital growth systems.",
     "email": "shahzaibnisar23@gmail.com",
     "phone": "+44 7756 393269",
     "phoneHref": "tel:+447756393269",
     "whatsappNumber": "447756393269",
     "whatsappHref": "https://wa.me/447756393269?text=Hello%20Eluxo%2C%20I%27d%20like%20to%20discuss%20a%20project.",
-    "operatingModel": "Remote-first online technology company serving businesses across the UK",
-    "registeredOffice": "[Registered Office Address — Pending UK Confirmation]",
-    "companyNumber": "[Companies House Number — Pending Registration]",
-    "businessHours": "Monday – Friday, 09:00 – 18:00 GMT/BST (Remote UK hours)",
-    "bookingUrl": "https://cal.com/eluxo-consultation-placeholder",
+    "operatingModel": "Eluxo is a registered UK brand of Shazram Limited, serving clients across the UK, USA and worldwide",
+    "registeredOffice": "55 Loates Lane, Watford, Hertfordshire, WD17 2PA, United Kingdom",
+    "businessHours": "Monday – Friday, 09:00 – 18:00 GMT/BST",
+    "bookingUrl": "",
     "bookingConfigured": false,
     "siteUrl": "https://eluxo.co.uk"
   },
   "social": [
-    { "label": "LinkedIn", "url": "", "placeholder": true },
-    { "label": "X (Twitter)", "url": "", "placeholder": true },
-    { "label": "GitHub", "url": "", "placeholder": true }
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/eluxo.s?hvrq=NTdnNnhxd2ptcTg5"
+    }
   ],
-  "announcement": "Remote online technology team serving businesses across the UK · +44 7756 393269",
+  "announcement": "Eluxo · A Registered UK Brand of Shazram Limited (Co. No. 14385431) · +44 7756 393269",
   "nav": [
     { "label": "Home", "href": "/" },
     { "label": "Services", "href": "/services/", "hasDropdown": true },
     { "label": "Portfolio", "href": "/portfolio/" },
     { "label": "Pricing", "href": "/pricing/" },
+    { "label": "Team", "href": "/team/" },
     { "label": "Process", "href": "/process/" },
     { "label": "About", "href": "/about/" },
-    { "label": "Blog", "href": "/blog/" },
     { "label": "Contact", "href": "/contact/" }
   ],
   "footerColumns": {
     "company": [
       { "label": "About Us", "href": "/about/" },
+      { "label": "Our Team", "href": "/team/" },
       { "label": "Our Process", "href": "/process/" },
       { "label": "Portfolio", "href": "/portfolio/" },
       { "label": "Pricing & Packages", "href": "/pricing/" },
-      { "label": "Blog & Insights", "href": "/blog/" },
       { "label": "FAQ", "href": "/faq/" },
       { "label": "Careers", "href": "/careers/" },
+      { "label": "Insights", "href": "/blog/" },
       { "label": "Contact Us", "href": "/contact/" },
       { "label": "Get a Quote", "href": "/quote/" }
     ],
@@ -52,31 +56,181 @@
       { "label": "Accessibility Statement", "href": "/accessibility-statement/" }
     ]
   },
-  "clientLogosPlaceholder": [
-    { "name": "[Client Partner 01]", "sector": "Recruitment" },
-    { "name": "[Client Partner 02]", "sector": "Wholesale" },
-    { "name": "[Client Partner 03]", "sector": "Professional Services" },
-    { "name": "[Client Partner 04]", "sector": "E-commerce" },
-    { "name": "[Client Partner 05]", "sector": "SaaS & Tech" }
+  "milestones": [
+    {
+      "value": 2022,
+      "prefix": "",
+      "suffix": "",
+      "noFormat": true,
+      "label": "Shazram Limited incorporated in the UK (September 2022)"
+    },
+    {
+      "value": 2024,
+      "prefix": "",
+      "suffix": "",
+      "noFormat": true,
+      "label": "Eluxo registered as a UK trademarked brand"
+    },
+    {
+      "value": 8,
+      "prefix": "",
+      "suffix": "",
+      "noFormat": false,
+      "label": "Specialist AI, software & growth services"
+    },
+    {
+      "value": 3,
+      "prefix": "",
+      "suffix": "",
+      "noFormat": false,
+      "label": "Global marketplaces scaled (Amazon UK, Amazon US & Etsy US)"
+    }
   ],
-  "testimonialsPlaceholder": [
+  "about": {
+    "storyHeading": "From Proven Global E-Commerce Operators to AI & Digital Growth Partners",
+    "storyParagraphs": [
+      "Our journey began in September 2022 with the incorporation of Shazram Limited in the United Kingdom. From day one, we focused on building real, scalable international operations—selling products across Amazon UK, Amazon USA, and Etsy USA. In early 2024, we officially registered Eluxo as a UK trademarked brand, scaling our cross-border e-commerce presence across both the UK and US markets.",
+      "Running multi-marketplace global operations taught us firsthand what truly drives business growth—and what slows it down. To manage customer support, listing optimisation, marketing, and daily workflows efficiently, we relied heavily on AI integrations, intelligent automation, custom chatbots, and data-driven digital marketing.",
+      "Today, we are bringing that exact same real-world execution into our dedicated technology and growth agency under Shazram Limited and the Eluxo brand. Instead of offering theoretical advice, we build practical AI, software, and marketing systems that we know work in competitive UK and US markets."
+    ],
+    "mission": "To empower businesses in the UK, USA, and worldwide with practical AI integrations, intelligent automation, custom software, and high-converting digital growth systems—helping founders eliminate repetitive work, cut operational costs, and scale faster.",
+    "vision": "Our vision is to build Eluxo into a trusted global technology and automation partner for ambitious brands and businesses. Having proven our operational capabilities across international marketplaces since 2022, our next chapter focuses on helping hundreds of UK, US, and global companies transition into AI-first operations—combining custom software engineering, autonomous AI workflows, and measurable performance marketing under one roof.",
+    "values": [
+      {
+        "number": "01",
+        "title": "Operator Mindset (Real-World Execution)",
+        "description": "We don't just build code or campaigns in isolation—we think like business owners who care about margins, efficiency, and customer experience."
+      },
+      {
+        "number": "02",
+        "title": "Practical ROI Over Hype",
+        "description": "Every AI agent, automation workflow, website, or ad campaign is engineered to solve a real bottleneck and deliver measurable return on investment."
+      },
+      {
+        "number": "03",
+        "title": "Speed & Reliability",
+        "description": "Built on clean, modern tech stacks so your systems run smoothly, securely, and scale without breaking."
+      },
+      {
+        "number": "04",
+        "title": "Transparency & Long-Term Trust",
+        "description": "Backed by a registered UK company (Shazram Limited) and a registered UK brand (Eluxo), we believe in clear deliverables, honest timelines, and lasting partnerships."
+      }
+    ]
+  },
+  "pricingTiers": [
     {
-      "quote": "[Placeholder testimonial — To be replaced with a verified UK client quote upon project completion and permission.]",
-      "author": "[Client Name — Placeholder]",
-      "role": "Operations Director, [UK Logistics Client]",
-      "service": "AI Automation & Integration"
+      "slug": "starter",
+      "name": "Starter",
+      "price": "From £600",
+      "billing": "One-off setup",
+      "featured": false,
+      "summary": "Best for businesses starting with a single chatbot, workflow automation, or focused website.",
+      "features": [
+        "Focused single-system scope (chatbot, workflow automation or business website)",
+        "Discovery call and written GBP scope before work starts",
+        "Clean deployment with handover documentation",
+        "Direct UK business-hours communication"
+      ],
+      "ctaLabel": "Start with Starter"
     },
     {
-      "quote": "[Placeholder testimonial — To be replaced with a verified client review covering web engineering, communication and delivery.]",
-      "author": "[Client Name — Placeholder]",
-      "role": "Founder, [UK Consultancy Client]",
-      "service": "Web Development & SEO"
+      "slug": "growth",
+      "name": "Growth",
+      "price": "From £1,500/mo",
+      "billing": "Ongoing monthly retainer",
+      "featured": true,
+      "summary": "Ongoing monthly growth package combining automation/AI with SEO, social media, or paid marketing.",
+      "features": [
+        "Combined AI automation maintenance and active digital growth execution",
+        "Technical SEO, social content or paid media optimisation",
+        "Conversion tracking with GA4 and clear monthly performance reporting",
+        "Priority iteration across UK, US and global campaigns"
+      ],
+      "ctaLabel": "Choose Growth"
     },
     {
-      "quote": "[Placeholder testimonial — Reserved for verified feedback on custom software, chatbot deployment and ongoing support.]",
-      "author": "[Client Name — Placeholder]",
-      "role": "Managing Partner, [UK Services Firm]",
-      "service": "Chatbot & App Development"
+      "slug": "enterprise",
+      "name": "Custom / Enterprise",
+      "price": "Custom Quote",
+      "billing": "Scoped after discovery",
+      "featured": false,
+      "summary": "Tailored web/app builds and multi-system AI integrations scoped after a discovery call.",
+      "features": [
+        "Full-stack custom web or cross-platform iOS & Android app development",
+        "Multi-system AI integrations, RAG pipelines and ERP/CRM syncing",
+        "Dedicated architecture, milestone delivery and QA testing",
+        "Optional ongoing SLA support and maintenance"
+      ],
+      "ctaLabel": "Request Custom Quote"
+    }
+  ],
+  "processSteps": [
+    {
+      "number": "01",
+      "title": "Understand",
+      "summary": "We learn about your goals, users, current bottlenecks and existing tools.",
+      "details": "Every engagement starts with a focused discovery session during UK working hours. We map your manual workflows, data sources, customer touchpoints and commercial goals before recommending any software or AI."
+    },
+    {
+      "number": "02",
+      "title": "Plan",
+      "summary": "We define scope, milestones, tech stack, timeline and fixed GBP deliverables.",
+      "details": "You receive a clear written proposal outlining deliverables, integrations, responsibilities, security considerations and transparent GBP pricing—no hidden surprises."
+    },
+    {
+      "number": "03",
+      "title": "Build",
+      "summary": "We develop, integrate, test and share progress through regular checkpoints.",
+      "details": "Our engineering and growth specialists build in structured increments with staging previews, human-in-the-loop safeguards for AI workflows, and thorough cross-device QA."
+    },
+    {
+      "number": "04",
+      "title": "Improve",
+      "summary": "We launch cleanly, hand over documentation and support ongoing growth.",
+      "details": "Once live, we verify analytics and tracking, provide clear handover notes for your team, and offer optional ongoing maintenance, automation monitoring or monthly growth retainers."
+    }
+  ],
+  "faqs": [
+    {
+      "category": "Working with Eluxo",
+      "q": "Who is behind Eluxo?",
+      "a": "Eluxo (eluxo.co.uk) is a registered UK trademarked brand (2024) operated by Shazram Limited, incorporated in England and Wales in September 2022 (Companies House No. 14385431, registered at 55 Loates Lane, Watford, Hertfordshire, WD17 2PA, United Kingdom)."
+    },
+    {
+      "category": "Working with Eluxo",
+      "q": "Do you work with UK, US and international businesses remotely?",
+      "a": "Yes. Having scaled cross-border operations across Amazon UK, Amazon USA and Etsy USA since 2022, our team works remotely with founders and businesses in the UK, USA and worldwide, aligning meetings to UK GMT/BST business hours."
+    },
+    {
+      "category": "Technical & AI",
+      "q": "Can you integrate AI and automation into our existing software?",
+      "a": "Yes. We assess your current CRM, ERP, website or operational tools and their available APIs or webhooks before recommending whether to connect via n8n, Make, Zapier or custom Node.js and Python integrations."
+    },
+    {
+      "category": "Technical & AI",
+      "q": "How do you make AI chatbots and automations safe for business use?",
+      "a": "We ground chatbots in your approved business documentation using RAG, enforce clear escalation paths to human team members, validate outputs, and include human-in-the-loop checks where sensitive customer or financial actions are involved."
+    },
+    {
+      "category": "Pricing & Delivery",
+      "q": "How are projects priced?",
+      "a": "Our Starter projects begin from £600, individual services have transparent starting GBP rates (such as Web Development from £700, Chatbot setups from £500, and AI Integrations from £800), and Growth retainers start from £1,500/mo. Custom web/app and multi-system builds are quoted in GBP after discovery."
+    },
+    {
+      "category": "Pricing & Delivery",
+      "q": "Do you require long lock-in contracts for monthly services?",
+      "a": "No. Scope, notice terms and monthly deliverables for SEO, Social Media Management, Digital Marketing and automation maintenance are agreed transparently in writing before we start."
+    },
+    {
+      "category": "Support & Ownership",
+      "q": "Do we own the website, code and accounts you build for us?",
+      "a": "Yes. Upon final payment, bespoke codebases, websites, ad accounts and creative assets built specifically for your business belong to you, with clean handover documentation."
+    },
+    {
+      "category": "Support & Ownership",
+      "q": "Do you provide ongoing maintenance and support?",
+      "a": "Yes. AI Automation maintenance starts from £250/mo, Chatbot support starts from £150/mo, and tailored software support retainers can be agreed to match your operational needs."
     }
   ]
 }
