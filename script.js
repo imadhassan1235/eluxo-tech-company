@@ -151,7 +151,22 @@
         });
       }
 
-      // 2. Subtle hero parallax on desktop only (prevents mobile jank & layout shift)
+      // 2. Hero above-the-fold staggered entrance + floating subtle parallax
+      const heroCopy = document.querySelector('.hero-copy, .page-hero [data-animate]');
+      if (heroCopy) {
+        const heroChildren = heroCopy.querySelectorAll('.eyebrow, h1, .hero-lead, .page-hero-lead, .hero-actions, .page-hero-actions, .hero-note');
+        if (heroChildren.length) {
+          gsap.from(heroChildren, {
+            opacity: 0,
+            y: 22,
+            duration: 0.65,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'opacity,transform'
+          });
+        }
+      }
+
       const mm = gsap.matchMedia();
       mm.add('(min-width: 769px)', () => {
         document.querySelectorAll('[data-parallax]').forEach((el) => {
@@ -167,10 +182,22 @@
             }
           });
         });
+
+        // Subtle continuous float on hero floating cards
+        document.querySelectorAll('.float-card').forEach((card, idx) => {
+          gsap.to(card, {
+            y: idx % 2 === 0 ? -7 : 7,
+            duration: 2.6 + idx * 0.4,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+          });
+        });
       });
 
       // 3. Fade, slide and scale reveals
       document.querySelectorAll('[data-animate]').forEach((el) => {
+        if (el.closest('.hero') || el.closest('.page-hero')) return;
         const type = el.getAttribute('data-animate') || 'fade-up';
         const fromVars = { opacity: 0, duration: 0.65, ease: 'power3.out', clearProps: 'opacity,transform' };
         if (type === 'fade-up') fromVars.y = 24;

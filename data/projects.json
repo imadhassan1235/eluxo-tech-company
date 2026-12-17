@@ -14,7 +14,9 @@
       "Concept Project — illustrative UI and architecture blueprint",
       "Designed to demonstrate multi-view operations & stock dashboard structure"
     ],
-    "screenshots": [],
+    "screenshots": [
+      "/assets/projects/inventory-operations-platform/cover.jpg"
+    ],
     "visualType": "inventory",
     "liveUrl": "",
     "githubUrl": "",
@@ -35,7 +37,9 @@
       "Concept Project — illustrative automation pipeline blueprint",
       "Designed to demonstrate structured enquiry triage and CRM synchronisation"
     ],
-    "screenshots": [],
+    "screenshots": [
+      "/assets/projects/lead-workflow-automation/cover.jpg"
+    ],
     "visualType": "automation",
     "liveUrl": "",
     "githubUrl": "",

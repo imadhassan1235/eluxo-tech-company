@@ -13,9 +13,11 @@
   <meta property="og:title" content="Insights &amp; Field Notes | Eluxo" />
   <meta property="og:description" content="Upcoming articles on AI automation, software engineering and digital growth from Eluxo." />
   <meta property="og:url" content="https://eluxo.co.uk/blog/" />
+  <meta property="og:image" content="https://eluxo.co.uk/assets/brand/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Insights &amp; Field Notes | Eluxo" />
   <meta name="twitter:description" content="Upcoming articles on AI automation, software engineering and digital growth from Eluxo." />
+  <meta name="twitter:image" content="https://eluxo.co.uk/assets/brand/og-cover.jpg" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -149,31 +151,82 @@
   </nav>
   <main id="main-content">
     <section class="page-hero">
-      <div class="section-wrap">
+      <div class="section-wrap page-hero-grid">
         <div data-animate="fade-up">
-          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> INSIGHTS</div>
-          <h1>Articles &amp; field notes<br><span>coming soon.</span></h1>
-          <p class="page-hero-lead">We are preparing practical guides drawn from our real-world work in AI integrations, n8n/workflow automation, ERP systems, SEO and UK/US marketplace growth. Subscribe below to receive updates when new articles go live.</p>
+          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> ENGINEERING &amp; GROWTH INSIGHTS</div>
+          <h1>Practical notes from<br><span>real operations.</span></h1>
+          <p class="page-hero-lead">Field notes on AI workflow automation, RAG chatbot safeguards, technical SEO and cross-border marketplace execution from Eluxo (Shazram Limited).</p>
+        </div>
+        <div class="visual-frame" data-animate="scale-in">
+          <img src="/assets/visuals/services-engineering.jpg" alt="Eluxo engineering, chatbot and digital growth insights" />
         </div>
       </div>
     </section>
 
     <section class="section section-wrap">
-      <div class="profile-card" style="max-width:680px;" data-animate="fade-up">
-        <h2>Subscribe to practical insights</h2>
-        <p style="color:var(--muted);">Occasional notes on AI automation, software engineering and digital growth. No spam.</p>
-        <form class="contact-form" style="padding:0;margin-top:18px;" action="/api/contact" method="post" data-eluxo-form="newsletter" novalidate>
-          <div class="hp-field" aria-hidden="true">
-            <label>Website <input type="text" name="website_url" tabindex="-1" autocomplete="off" /></label>
+      <div class="section-heading" data-animate="fade-up">
+        <div>
+          <div class="eyebrow">FIELD GUIDES</div>
+          <h2>Playbooks &amp;<br><span>architecture notes.</span></h2>
+        </div>
+        <p>Concise, practical breakdowns covering how we build AI systems, custom software and measurable growth campaigns.</p>
+      </div>
+      <div class="insights-grid" data-stagger>
+        <article class="insight-card" data-stagger-item>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <span class="badge-pill badge-lime">Operations &amp; AI</span>
+            <small style="color:var(--muted);font-weight:700;">4 min read</small>
           </div>
-          <label>Email address <input name="email" type="email" required placeholder="you@company.co.uk" autocomplete="email" /></label>
-          <label class="gdpr-check">
-            <input type="checkbox" name="gdpr_consent" required />
-            <span>I consent to receive updates from Eluxo (Shazram Limited) under the <a href="/privacy-policy/">Privacy Policy</a>.</span>
-          </label>
-          <button class="button button-primary submit-button" type="submit">Subscribe ↗</button>
-          <div class="form-status" role="status" aria-live="polite"></div>
-        </form>
+          <h3>What Scaling Across Amazon UK, Amazon US &amp; Etsy US Taught Us About Automation</h3>
+          <p>Why manual copy-pasting breaks as order volume grows—and the exact triage, support and reporting workflows we automated first.</p>
+          <ul class="check-list" style="margin-top:4px;">
+            <li>Centralising multi-channel customer messages and order context before introducing LLM drafting.</li><li>Using deterministic rules and webhooks for inventory and status alerts, reserving AI for classification and summarisation.</li><li>Keeping human approval in the loop for refunds, pricing changes and sensitive customer escalations.</li>
+          </ul>
+        </article>
+        <article class="insight-card" data-stagger-item>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <span class="badge-pill badge-lime">Chatbots &amp; RAG</span>
+            <small style="color:var(--muted);font-weight:700;">5 min read</small>
+          </div>
+          <h3>Building Business-Safe AI Chatbots That Ground Answers and Escalate Cleanly</h3>
+          <p>How to prevent off-brand answers by combining structured knowledge bases, strict scope boundaries and instant WhatsApp or email handover.</p>
+          <ul class="check-list" style="margin-top:4px;">
+            <li>Indexing only approved FAQs, service specs and policy documents rather than letting a model improvise.</li><li>Designing structured lead-capture steps (name, requirement, budget) before passing warm leads to a specialist.</li><li>Logging unanswered questions each week to continuously close knowledge gaps.</li>
+          </ul>
+        </article>
+        <article class="insight-card" data-stagger-item>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <span class="badge-pill badge-lime">Growth &amp; SEO</span>
+            <small style="color:var(--muted);font-weight:700;">4 min read</small>
+          </div>
+          <h3>Why Paid Ads Fail Without Clean Technical SEO and GA4 Conversion Tracking</h3>
+          <p>Connecting landing page speed, structured schema and Google Tag Manager events before scaling Google or Meta ad spend.</p>
+          <ul class="check-list" style="margin-top:4px;">
+            <li>Fixing Core Web Vitals, mobile layout shifts and canonical tags so organic and paid traffic convert on the same fast pages.</li><li>Measuring real enquiry submissions and WhatsApp clicks in GA4 instead of optimising for raw page views.</li><li>Aligning UK and US commercial keyword intent across service pages and ad groups.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="process-section">
+      <div class="section-wrap section">
+        <div class="profile-card" style="max-width:720px;margin:0 auto;" data-animate="fade-up">
+          <div class="eyebrow" style="margin-bottom:8px;">STAY UPDATED</div>
+          <h2>Subscribe to practical insights</h2>
+          <p style="color:var(--muted);">Receive occasional notes on AI automation, software engineering and digital growth. No spam.</p>
+          <form class="contact-form" style="padding:0;margin-top:18px;" action="/api/contact" method="post" data-eluxo-form="newsletter" novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label>Website <input type="text" name="website_url" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <label>Email address <input name="email" type="email" required placeholder="you@company.co.uk" autocomplete="email" /></label>
+            <label class="gdpr-check">
+              <input type="checkbox" name="gdpr_consent" required />
+              <span>I consent to receive updates from Eluxo (Shazram Limited) under the <a href="/privacy-policy/">Privacy Policy</a>.</span>
+            </label>
+            <button class="button button-primary submit-button" type="submit">Subscribe ↗</button>
+            <div class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
       </div>
     </section>
   </main>

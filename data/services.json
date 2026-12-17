@@ -14,6 +14,11 @@
       "Adopting AI should not mean replacing the software your team already relies on. We connect production-grade LLMs directly into your databases, CRMs, helpdesks and internal dashboards via clean APIs and webhooks.",
       "Drawing from our own multi-marketplace e-commerce operations, we build AI integrations with strict input validation, predictable structured JSON outputs, cost controls and measurable accuracy."
     ],
+    "whoItsFor": [
+      "Teams processing high volumes of emails, support tickets, PDFs or product listings manually",
+      "Software products adding intelligent search, tagging or summarisation features",
+      "Operations teams wanting OpenAI or Claude connected securely to internal CRMs and ERPs"
+    ],
     "benefits": [
       "Connect OpenAI or Claude models directly to your live business data without manual copy-pasting",
       "Ground responses in your verified company documents via RAG to reduce hallucinations",
@@ -52,6 +57,11 @@
     "overview": [
       "Growing teams lose hours every week moving leads between forms, spreadsheets, CRMs and Slack or email. We design fault-tolerant automations that route, enrich, summarise and sync data automatically.",
       "Whether your workflow runs on n8n, Make, Zapier or custom webhook services, we add human-in-the-loop checkpoints and error alerts so nothing silently fails."
+    ],
+    "whoItsFor": [
+      "Founders losing leads due to slow manual follow-ups across forms, email and WhatsApp",
+      "Multi-channel businesses syncing data between HubSpot, Airtable, spreadsheets and ERP systems",
+      "Operations teams seeking automated daily summaries and exception alerts"
     ],
     "benefits": [
       "Instant lead routing and personalised follow-up sequences within seconds of an enquiry",
@@ -92,6 +102,11 @@
       "Your website is often the first commercial touchpoint a UK or international buyer evaluates. We build responsive, accessible web experiences that load quickly on mobile and convert visitors into qualified enquiries.",
       "From crisp marketing websites to authenticated client portals and custom dashboards, every build follows modern semantic standards and clean deployment pipelines."
     ],
+    "whoItsFor": [
+      "UK, US and global businesses replacing slow or outdated websites with conversion-focused builds",
+      "Founders launching high-speed landing pages for Google Ads and Meta Ads campaigns",
+      "Operations teams needing bespoke web portals, ERP views or internal admin tools"
+    ],
     "benefits": [
       "Clean, responsive layouts tested across mobile, tablet and desktop viewports",
       "Technical SEO structure, metadata, schema markup and Core Web Vitals focus",
@@ -130,6 +145,11 @@
     "overview": [
       "Building separate native codebases doubles cost and slows iteration. We use React Native and Flutter paired with Node.js and PostgreSQL, Firebase or Supabase to ship reliable iOS and Android apps from one unified roadmap.",
       "We help founders prioritise core MVP features first so you can validate with real users faster without sacrificing backend security."
+    ],
+    "whoItsFor": [
+      "Startups validating a mobile MVP across iOS and Android on a single budget",
+      "Service businesses launching customer booking, portal or field-ops mobile apps",
+      "Brands connecting mobile experiences to existing Node.js, PostgreSQL or Supabase backends"
     ],
     "benefits": [
       "Single cross-platform codebase for iOS and Android to reduce build and maintenance costs",
@@ -170,6 +190,11 @@
       "Modern customers expect fast answers outside 9-to-5 hours. We build custom chatbots grounded exclusively in your policies, pricing, FAQs and product catalogues so visitors receive accurate, brand-safe answers around the clock.",
       "Beyond answering questions, our assistants capture structured lead details, book consultations and trigger CRM notifications automatically."
     ],
+    "whoItsFor": [
+      "E-commerce and service brands answering repetitive shipping, pricing or booking questions",
+      "B2B websites qualifying inbound visitors 24/7 before booking discovery calls",
+      "Teams wanting automated first-line WhatsApp Business API or web chat support"
+    ],
     "benefits": [
       "24/7 instant responses across website chat widgets and WhatsApp Business API",
       "Lead qualification questions that capture name, service need and budget before handover",
@@ -208,6 +233,11 @@
     "overview": [
       "Paid ads stop the moment spend pauses; strong technical and content SEO compounds over time. We audit crawlability, page speed, indexing, internal linking and search intent to turn your website into a reliable organic acquisition channel.",
       "Having competed in high-intent UK and US search environments since 2022, we focus on keywords that bring commercial enquiries—not vanity traffic."
+    ],
+    "whoItsFor": [
+      "Businesses with solid services or products that are not ranking for buyer-intent UK or US keywords",
+      "Websites suffering from crawl errors, slow mobile scores or thin service pages",
+      "Founders building a sustainable organic lead pipeline alongside paid media"
     ],
     "benefits": [
       "Resolve technical crawl errors, broken links, slow pages and indexing bottlenecks",
@@ -248,6 +278,11 @@
       "Inconsistent posting makes even strong businesses look inactive. We take content planning, design, copywriting and scheduling off your plate while keeping every post aligned with your brand voice and commercial offers.",
       "Every monthly cycle includes performance review so we double down on the formats that drive real profile visits, saves and enquiries."
     ],
+    "whoItsFor": [
+      "Founders who lack time to design graphics and write weekly LinkedIn or Instagram posts",
+      "Brands upgrading inconsistent feeds into cohesive, professional visual identities",
+      "Businesses wanting scheduled publishing plus monthly engagement reporting"
+    ],
     "benefits": [
       "Cohesive branded templates and visual identity across posts and carousels",
       "Clear B2B and consumer copywriting tailored for UK and US audiences",
@@ -286,6 +321,11 @@
     "overview": [
       "Paid advertising without proper conversion tracking wastes budget quickly. We set up clean Google Tag Manager and GA4 event tracking first, then structure targeted Google Search and Meta campaigns focused on cost-per-lead and return on ad spend.",
       "Because we also handle web development and AI automation, we can optimise the landing page and automate instant lead follow-ups as part of the same funnel."
+    ],
+    "whoItsFor": [
+      "Businesses ready to generate predictable leads from Google Search or Meta Ads in the UK, US or globally",
+      "Advertisers currently running campaigns without accurate GTM and GA4 conversion attribution",
+      "E-commerce and marketplace brands pairing paid acquisition with landing page optimisation"
     ],
     "benefits": [
       "Transparent campaign management in your own Google Ads and Meta Ads accounts",

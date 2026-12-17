@@ -232,5 +232,60 @@
       "q": "Do you provide ongoing maintenance and support?",
       "a": "Yes. AI Automation maintenance starts from £250/mo, Chatbot support starts from £150/mo, and tailored software support retainers can be agreed to match your operational needs."
     }
+  ],
+  "insights": [
+    {
+      "slug": "marketplace-operations-to-ai-automation",
+      "category": "Operations & AI",
+      "readTime": "4 min read",
+      "title": "What Scaling Across Amazon UK, Amazon US & Etsy US Taught Us About Automation",
+      "summary": "Why manual copy-pasting breaks as order volume grows—and the exact triage, support and reporting workflows we automated first.",
+      "points": [
+        "Centralising multi-channel customer messages and order context before introducing LLM drafting.",
+        "Using deterministic rules and webhooks for inventory and status alerts, reserving AI for classification and summarisation.",
+        "Keeping human approval in the loop for refunds, pricing changes and sensitive customer escalations."
+      ]
+    },
+    {
+      "slug": "business-safe-rag-chatbots",
+      "category": "Chatbots & RAG",
+      "readTime": "5 min read",
+      "title": "Building Business-Safe AI Chatbots That Ground Answers and Escalate Cleanly",
+      "summary": "How to prevent off-brand answers by combining structured knowledge bases, strict scope boundaries and instant WhatsApp or email handover.",
+      "points": [
+        "Indexing only approved FAQs, service specs and policy documents rather than letting a model improvise.",
+        "Designing structured lead-capture steps (name, requirement, budget) before passing warm leads to a specialist.",
+        "Logging unanswered questions each week to continuously close knowledge gaps."
+      ]
+    },
+    {
+      "slug": "technical-seo-and-tracking-foundations",
+      "category": "Growth & SEO",
+      "readTime": "4 min read",
+      "title": "Why Paid Ads Fail Without Clean Technical SEO and GA4 Conversion Tracking",
+      "summary": "Connecting landing page speed, structured schema and Google Tag Manager events before scaling Google or Meta ad spend.",
+      "points": [
+        "Fixing Core Web Vitals, mobile layout shifts and canonical tags so organic and paid traffic convert on the same fast pages.",
+        "Measuring real enquiry submissions and WhatsApp clicks in GA4 instead of optimising for raw page views.",
+        "Aligning UK and US commercial keyword intent across service pages and ad groups."
+      ]
+    }
+  ],
+  "journeyTimeline": [
+    {
+      "year": "Sep 2022",
+      "title": "Shazram Limited Incorporated in the UK",
+      "description": "Registered in England and Wales (Company No. 14385431), launching cross-border e-commerce operations across Amazon UK, Amazon USA and Etsy USA."
+    },
+    {
+      "year": "Early 2024",
+      "title": "Eluxo Registered as a UK Trademarked Brand",
+      "description": "Officially registered the Eluxo brand in the United Kingdom and scaled international marketplace operations powered by internal AI and automation tools."
+    },
+    {
+      "year": "Today",
+      "title": "Dedicated AI, Software & Digital Growth Agency",
+      "description": "Bringing proven UK and US operational execution to client businesses—delivering AI integrations, automations, web & mobile apps, chatbots, SEO and paid growth."
+    }
   ]
 }

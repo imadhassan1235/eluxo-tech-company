@@ -327,9 +327,11 @@ def render_page(
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(description)}" />
   <meta property="og:url" content="{esc(canonical_url)}" />
+  <meta property="og:image" content="{esc(company["siteUrl"].rstrip("/"))}/assets/brand/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{esc(title)}" />
   <meta name="twitter:description" content="{esc(description)}" />
+  <meta name="twitter:image" content="{esc(company["siteUrl"].rstrip("/"))}/assets/brand/og-cover.jpg" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -413,6 +415,12 @@ def render_team_card(member: dict) -> str:
             )
 
     bio_html = f'<p class="team-bio">{esc(member["shortBio"])}</p>' if member.get("shortBio") else ""
+    skills = member.get("skills") or []
+    skills_html = (
+        '<div class="team-skills-mini">' + "".join(f"<span>{esc(sk)}</span>" for sk in skills[:3]) + "</div>"
+        if skills
+        else ""
+    )
     socials_html = f'<div class="team-socials">{"".join(socials)}</div>' if socials else "<span></span>"
 
     return f'''        <article class="team-card" data-stagger-item>
@@ -423,6 +431,7 @@ def render_team_card(member: dict) -> str:
             <span class="team-role">{esc(member["role"])}</span>
             <h3><a href="/team/{esc(member["slug"])}/">{esc(member["name"])}</a></h3>
             {bio_html}
+            {skills_html}
             <div class="team-card-footer">
               {socials_html}
               <a class="text-link" href="/team/{esc(member["slug"])}/">Profile <span>→</span></a>
@@ -548,6 +557,7 @@ def render_home_body(site: dict, services: list, team: list, projects: list) -> 
         </div>
       </div>
       <div class="hero-art" data-parallax="10" role="img" aria-label="Abstract connected digital system diagram showing AI automation, custom software and connected data">
+        <img class="hero-art-bg" src="/assets/visuals/hero-ai-systems.jpg" alt="" aria-hidden="true" />
         <div class="art-glow"></div>
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
@@ -700,9 +710,8 @@ def render_home_body(site: dict, services: list, team: list, projects: list) -> 
     </section>
 
     <section class="section section-wrap about-section" id="about">
-      <div class="about-mark" aria-hidden="true" data-animate="scale-in">
-        <span>e.</span>
-        <div>SHAZRAM LIMITED<br>UK REG. 14385431</div>
+      <div class="visual-frame" data-animate="scale-in">
+        <img src="/assets/visuals/about-operations.jpg" alt="Eluxo and Shazram Limited global UK and US digital commerce and AI automation operations" loading="lazy" />
       </div>
       <div class="about-copy" data-animate="fade-up">
         <div class="eyebrow">ABOUT ELUXO</div>
@@ -784,6 +793,9 @@ def render_services_overview(site: dict, services: list) -> str:
           </div>
         </div>
         <div class="hero-summary-card" data-animate="scale-in">
+          <div class="visual-frame" style="margin-bottom:18px;">
+            <img src="/assets/visuals/services-engineering.jpg" alt="Eluxo AI, software engineering and digital growth architecture" />
+          </div>
           <h3 style="margin:0 0 14px;font-size:18px;">Commercial overview</h3>
           <ul class="summary-meta-list">
             <li><span>Starter projects</span><strong>From £600</strong></li>
@@ -806,6 +818,7 @@ def render_service_detail(site: dict, service: dict, services: list, projects: l
     overview_html = "\n          ".join(
         f'<p style="font-size:15px;line-height:1.8;color:var(--ink-2);">{esc(p)}</p>' for p in service["overview"]
     )
+    who_li = "\n              ".join(f'<li>{esc(w)}</li>' for w in service.get("whoItsFor", []))
     timeline_html = "\n          ".join(
         f'''<div class="timeline-step" data-timeline-step>
             <div class="timeline-dot">{esc(st["number"])}</div>
@@ -878,6 +891,14 @@ def render_service_detail(site: dict, service: dict, services: list, projects: l
             <div class="eyebrow" style="margin-bottom:10px;">DETAILED OVERVIEW</div>
             <h2>How we deliver {esc(service["name"])}</h2>
             {overview_html}
+          </div>
+
+          <div class="profile-card" data-animate="fade-up">
+            <div class="eyebrow" style="margin-bottom:10px;">IDEAL FIT</div>
+            <h2>Who this service is built for</h2>
+            <ul class="check-list">
+              {who_li}
+            </ul>
           </div>
 
           <div class="profile-card" data-animate="fade-up">
@@ -1418,6 +1439,18 @@ def render_about_body(site: dict, team: list) -> str:
       </div>
     </section>'''
 
+    journey_steps = "\n        ".join(
+        f'''<div class="timeline-step" data-timeline-step>
+          <div class="timeline-dot">{esc(str(idx + 1).zfill(2))}</div>
+          <div class="timeline-card">
+            <span class="badge-pill badge-lime" style="margin-bottom:8px;">{esc(item["year"])}</span>
+            <h3>{esc(item["title"])}</h3>
+            <p>{esc(item["description"])}</p>
+          </div>
+        </div>'''
+        for idx, item in enumerate(site.get("journeyTimeline", []))
+    )
+
     return f'''    <section class="page-hero">
       <div class="section-wrap page-hero-grid">
         <div data-animate="fade-up">
@@ -1430,6 +1463,9 @@ def render_about_body(site: dict, team: list) -> str:
           </div>
         </div>
         <div class="hero-summary-card" data-animate="scale-in">
+          <div class="visual-frame" style="margin-bottom:18px;">
+            <img src="/assets/visuals/about-operations.jpg" alt="Global UK and US digital commerce and automation network" />
+          </div>
           <span class="badge-pill badge-lime" style="margin-bottom:14px;">UK Registered Entity</span>
           <ul class="summary-meta-list">
             <li><span>Legal company</span><strong>{esc(company["legalName"])}</strong></li>
@@ -1460,7 +1496,32 @@ def render_about_body(site: dict, team: list) -> str:
               Hours: {esc(company["businessHours"])}
             </p>
           </div>
+          <div class="profile-card" data-animate="fade-up">
+            <div class="eyebrow" style="margin-bottom:10px;">ACTIVE MARKETPLACES</div>
+            <h3>Cross-Border Background</h3>
+            <ul class="check-list">
+              <li>Amazon UK operations</li>
+              <li>Amazon USA operations</li>
+              <li>Etsy USA operations</li>
+            </ul>
+          </div>
         </aside>
+      </div>
+    </section>
+
+    <section class="process-section">
+      <div class="section-wrap section">
+        <div class="section-heading" data-animate="fade-up">
+          <div>
+            <div class="eyebrow">COMPANY EVOLUTION</div>
+            <h2>From 2022 to<br><span>AI-first execution.</span></h2>
+          </div>
+          <p>How Shazram Limited evolved from international marketplace commerce into a dedicated AI, software and digital growth partner.</p>
+        </div>
+        <div class="timeline-wrapper" data-timeline>
+          <div class="timeline-track" aria-hidden="true"><div class="timeline-track-fill" data-timeline-line></div></div>
+          {journey_steps}
+        </div>
       </div>
     </section>
 
@@ -1546,6 +1607,18 @@ def render_pricing_body(site: dict, services: list) -> str:
     <section class="section section-wrap">
       <div class="pricing-grid" data-stagger>
         {tiers_html}
+      </div>
+      <div class="values-grid" style="margin-top:36px;" data-stagger>
+        <article class="value-card" data-stagger-item>
+          <span>01 · TRANSPARENCY</span>
+          <h3>Written GBP Proposals</h3>
+          <p>Every engagement begins with an itemised scope, timeline and milestone breakdown before work commences.</p>
+        </article>
+        <article class="value-card" data-stagger-item>
+          <span>02 · OWNERSHIP</span>
+          <h3>Full Code &amp; Account Ownership</h3>
+          <p>Custom codebases, websites, automations and ad accounts built for your company remain yours upon settlement.</p>
+        </article>
       </div>
     </section>
 
@@ -1761,6 +1834,19 @@ def render_careers_body(site: dict) -> str:
               <li>Cross-functional team covering engineering, AI and growth</li>
             </ul>
           </div>
+          <div class="profile-card" data-animate="fade-up">
+            <div class="eyebrow" style="margin-bottom:10px;">WHAT WE VALUE</div>
+            <h3>Disciplines we collaborate with</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">Next.js / React</span>
+              <span class="skill-chip">Node.js / Python</span>
+              <span class="skill-chip">n8n &amp; LLM Workflows</span>
+              <span class="skill-chip">ERP Systems</span>
+              <span class="skill-chip">Technical SEO</span>
+              <span class="skill-chip">Google &amp; Meta Ads</span>
+              <span class="skill-chip">eBay / Amazon Growth</span>
+            </div>
+          </div>
         </aside>
       </div>
     </section>'''
@@ -1796,6 +1882,19 @@ def render_contact_body(site: dict, services: list) -> str:
           <p>{esc(company["registeredOffice"])}</p>
           <p style="margin-top:6px;">{esc(company["businessHours"])}</p>
         </div>
+      </div>
+
+      <div class="values-grid" data-stagger>
+        <article class="value-card" data-stagger-item>
+          <span>STEP 01 · WITHIN 1 WORKING DAY</span>
+          <h3>Direct specialist review</h3>
+          <p>Your enquiry is reviewed directly by our UK-aligned engineering or growth lead—never an automated ticket queue.</p>
+        </article>
+        <article class="value-card" data-stagger-item>
+          <span>STEP 02 · DISCOVERY &amp; PROPOSAL</span>
+          <h3>Clear written GBP scope</h3>
+          <p>We arrange a focused 30-minute call if helpful, then deliver a transparent scope, timeline and GBP estimate.</p>
+        </article>
       </div>
     </section>
 
@@ -1914,32 +2013,66 @@ def render_quote_body(site: dict, services: list) -> str:
 
 
 def render_blog_body(site: dict) -> str:
+    insights_cards = "\n        ".join(
+        f'''<article class="insight-card" data-stagger-item>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <span class="badge-pill badge-lime">{esc(art["category"])}</span>
+            <small style="color:var(--muted);font-weight:700;">{esc(art["readTime"])}</small>
+          </div>
+          <h3>{esc(art["title"])}</h3>
+          <p>{esc(art["summary"])}</p>
+          <ul class="check-list" style="margin-top:4px;">
+            {"".join(f'<li>{esc(pt)}</li>' for pt in art["points"])}
+          </ul>
+        </article>'''
+        for art in site.get("insights", [])
+    )
+
     return f'''    <section class="page-hero">
-      <div class="section-wrap">
+      <div class="section-wrap page-hero-grid">
         <div data-animate="fade-up">
-          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> INSIGHTS</div>
-          <h1>Articles &amp; field notes<br><span>coming soon.</span></h1>
-          <p class="page-hero-lead">We are preparing practical guides drawn from our real-world work in AI integrations, n8n/workflow automation, ERP systems, SEO and UK/US marketplace growth. Subscribe below to receive updates when new articles go live.</p>
+          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> ENGINEERING &amp; GROWTH INSIGHTS</div>
+          <h1>Practical notes from<br><span>real operations.</span></h1>
+          <p class="page-hero-lead">Field notes on AI workflow automation, RAG chatbot safeguards, technical SEO and cross-border marketplace execution from {esc(site["company"]["name"])} ({esc(site["company"]["legalName"])}).</p>
+        </div>
+        <div class="visual-frame" data-animate="scale-in">
+          <img src="/assets/visuals/services-engineering.jpg" alt="Eluxo engineering, chatbot and digital growth insights" />
         </div>
       </div>
     </section>
 
     <section class="section section-wrap">
-      <div class="profile-card" style="max-width:680px;" data-animate="fade-up">
-        <h2>Subscribe to practical insights</h2>
-        <p style="color:var(--muted);">Occasional notes on AI automation, software engineering and digital growth. No spam.</p>
-        <form class="contact-form" style="padding:0;margin-top:18px;" action="/api/contact" method="post" data-eluxo-form="newsletter" novalidate>
-          <div class="hp-field" aria-hidden="true">
-            <label>Website <input type="text" name="website_url" tabindex="-1" autocomplete="off" /></label>
-          </div>
-          <label>Email address <input name="email" type="email" required placeholder="you@company.co.uk" autocomplete="email" /></label>
-          <label class="gdpr-check">
-            <input type="checkbox" name="gdpr_consent" required />
-            <span>I consent to receive updates from {esc(site["company"]["name"])} ({esc(site["company"]["legalName"])}) under the <a href="/privacy-policy/">Privacy Policy</a>.</span>
-          </label>
-          <button class="button button-primary submit-button" type="submit">Subscribe ↗</button>
-          <div class="form-status" role="status" aria-live="polite"></div>
-        </form>
+      <div class="section-heading" data-animate="fade-up">
+        <div>
+          <div class="eyebrow">FIELD GUIDES</div>
+          <h2>Playbooks &amp;<br><span>architecture notes.</span></h2>
+        </div>
+        <p>Concise, practical breakdowns covering how we build AI systems, custom software and measurable growth campaigns.</p>
+      </div>
+      <div class="insights-grid" data-stagger>
+        {insights_cards}
+      </div>
+    </section>
+
+    <section class="process-section">
+      <div class="section-wrap section">
+        <div class="profile-card" style="max-width:720px;margin:0 auto;" data-animate="fade-up">
+          <div class="eyebrow" style="margin-bottom:8px;">STAY UPDATED</div>
+          <h2>Subscribe to practical insights</h2>
+          <p style="color:var(--muted);">Receive occasional notes on AI automation, software engineering and digital growth. No spam.</p>
+          <form class="contact-form" style="padding:0;margin-top:18px;" action="/api/contact" method="post" data-eluxo-form="newsletter" novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label>Website <input type="text" name="website_url" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <label>Email address <input name="email" type="email" required placeholder="you@company.co.uk" autocomplete="email" /></label>
+            <label class="gdpr-check">
+              <input type="checkbox" name="gdpr_consent" required />
+              <span>I consent to receive updates from {esc(site["company"]["name"])} ({esc(site["company"]["legalName"])}) under the <a href="/privacy-policy/">Privacy Policy</a>.</span>
+            </label>
+            <button class="button button-primary submit-button" type="submit">Subscribe ↗</button>
+            <div class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
       </div>
     </section>'''
 
