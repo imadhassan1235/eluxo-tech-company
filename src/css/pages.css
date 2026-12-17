@@ -237,14 +237,67 @@
 }
 
 /* Team Cards & Profile Pages */
+.team-scroll-viewport {
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 10px 4px 18px;
+  margin: -10px -4px 0;
+}
+
+.team-scroll-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.team-scroll-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  will-change: transform;
+}
+
+.team-scroll-track .team-card {
+  width: 310px;
+  flex: 0 0 310px;
+}
+
+.team-scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
 .team-grid-home {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-scroll-viewport {
+    overflow: visible;
+  }
+
+  .team-scroll-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    transform: none !important;
+  }
+
+  .team-scroll-track .team-card {
+    width: auto;
+    flex: initial;
+  }
 }
 
 .team-card {
@@ -1148,6 +1201,11 @@
 @media (max-width: 720px) {
   .page-hero {
     padding: 48px 0 44px;
+  }
+
+  .team-scroll-track .team-card {
+    width: 268px;
+    flex: 0 0 268px;
   }
 
   .team-grid,

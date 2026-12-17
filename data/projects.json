@@ -1,5 +1,89 @@
 [
   {
+    "slug": "ask-me-bot",
+    "title": "Ask Me Bot — Custom AI Knowledge-Base Chatbot",
+    "category": "Chatbot Development",
+    "badge": "Team Portfolio Project",
+    "isConcept": false,
+    "client": "Ehsan Ul Haq Portfolio (imehsan.com)",
+    "summary": "A custom RAG chatbot platform allowing teams to build specialised AI assistants trained on private documents, Google Drive and OneDrive, and embed them on any website.",
+    "problem": "Static documentation and scattered company files leave visitors searching manually for answers, while generic AI chatbots lack private company context.",
+    "solution": "Designed the knowledge-base architecture, document processing pipeline, Google Drive and OneDrive integrations, multi-bot management dashboard with conversation tracking, and a lightweight embeddable website widget.",
+    "technologies": ["OpenAI / RAG", "Google Drive API", "OneDrive API", "Node.js", "Python", "Embeddable Widget"],
+    "results": [
+      "Transforms static internal documents and cloud folders into embeddable 24/7 AI assistants",
+      "Supports multi-bot domain isolation and conversation analytics"
+    ],
+    "screenshots": [],
+    "visualType": "chatbot",
+    "liveUrl": "https://imehsan.com/",
+    "githubUrl": "",
+    "teamMembers": ["ehsan-ul-haq"]
+  },
+  {
+    "slug": "ai-routing-latency-engine",
+    "title": "AI Routing & Latency Optimisation Engine",
+    "category": "AI Automation",
+    "badge": "Engineering Case Study",
+    "isConcept": false,
+    "client": "Ehsan Ul Haq Portfolio (imehsan.com)",
+    "summary": "High-speed AI dispatch pipeline replacing 800ms+ keyword routing with a sub-30ms feature classifier, parallel model warm-ups and capability-weighted scoring.",
+    "problem": "Keyword-based routing misclassified mixed user queries and introduced over 800ms of latency before responses could begin.",
+    "solution": "Built a lightweight feature-based classifier operating in under 30ms paired with parallel model warm-ups and capability-weighted routing across specialised AI models.",
+    "technologies": ["Applied ML", "LLM Routing", "Node.js", "Python", "Parallel Warm-ups"],
+    "results": [
+      "Reduced routing decision overhead from 800ms+ down to sub-30ms classification",
+      "Improved handling of mixed-intent queries via capability-weighted model scoring"
+    ],
+    "screenshots": [],
+    "visualType": "automation",
+    "liveUrl": "https://imehsan.com/",
+    "githubUrl": "",
+    "teamMembers": ["ehsan-ul-haq"]
+  },
+  {
+    "slug": "b2b-agent-network-admin",
+    "title": "B2B Agent Network & Order Intelligence System",
+    "category": "Software & Web",
+    "badge": "Engineering Case Study",
+    "isConcept": false,
+    "client": "Ehsan Ul Haq Portfolio (imehsan.com)",
+    "summary": "Operations-focused B2B admin platform managing agent onboarding queues, effective-date pricing schedules, asynchronous order intelligence and secure sessions.",
+    "problem": "Live B2B agent networks struggled with manual onboarding reviews, risky immediate price edits and delayed detection of duplicate or credit-risk orders.",
+    "solution": "Engineered structured onboarding approval queues, scheduled pricing updates with effective-date controls, asynchronous order anomaly flagging and hardened session/authentication flows.",
+    "technologies": ["React", "Next.js", "Node.js", "REST APIs", "Session Security"],
+    "results": [
+      "Centralised agent onboarding approvals and scheduled pricing governance",
+      "Automated asynchronous flagging of duplicate and credit-risk B2B orders"
+    ],
+    "screenshots": [],
+    "visualType": "inventory",
+    "liveUrl": "https://imehsan.com/",
+    "githubUrl": "",
+    "teamMembers": ["ehsan-ul-haq"]
+  },
+  {
+    "slug": "multi-gateway-payment-abuse-defence",
+    "title": "Multi-Gateway Payment Deduplication & Abuse Defence",
+    "category": "Software & Web",
+    "badge": "Engineering Case Study",
+    "isConcept": false,
+    "client": "Ehsan Ul Haq Portfolio (imehsan.com)",
+    "summary": "Idempotent multi-gateway payment architecture and multi-signal behavioural abuse detection protecting concurrent transactions without blocking legitimate power users.",
+    "problem": "Running four payment gateways simultaneously caused double charges on retries, while naive request-volume rate limits unfairly blocked legitimate high-activity users.",
+    "solution": "Implemented client-side idempotency keys, pessimistic database locking and processed-event webhook tables alongside multi-signal behavioural scoring (timing regularity, session entropy and fingerprint diversity).",
+    "technologies": ["PostgreSQL", "Idempotency Keys", "Webhooks", "Node.js", "Behavioural Scoring"],
+    "results": [
+      "Eliminated duplicate charges across four concurrent payment gateways",
+      "Replaced blunt volume caps with graduated multi-signal behavioural rate limiting"
+    ],
+    "screenshots": [],
+    "visualType": "security",
+    "liveUrl": "https://imehsan.com/",
+    "githubUrl": "",
+    "teamMembers": ["ehsan-ul-haq"]
+  },
+  {
     "slug": "inventory-operations-platform",
     "title": "Inventory & Operations Platform",
     "category": "Software & Web",
