@@ -361,10 +361,11 @@ def render_project_visual(project: dict) -> str:
     screenshots = project.get("screenshots") or []
     if screenshots:
         return f'<img src="{esc(screenshots[0])}" alt="{esc(project["title"])} screenshot" loading="lazy" />'
-    if project.get("visualType") == "inventory":
+    vtype = project.get("visualType")
+    if vtype == "inventory":
         return '''<div class="work-visual inventory-visual">
               <div class="mock-window" aria-hidden="true">
-                <div class="mock-bar"><i></i><i></i><i></i><span>Operations overview</span></div>
+                <div class="mock-bar"><i></i><i></i><i></i><span>Operations &amp; Admin</span></div>
                 <div class="mock-body">
                   <div class="mock-sidebar"></div>
                   <div class="mock-content">
@@ -376,12 +377,28 @@ def render_project_visual(project: dict) -> str:
                 </div>
               </div>
             </div>'''
+    if vtype == "chatbot":
+        return '''<div class="work-visual automation-visual" aria-hidden="true">
+              <div class="flow-node node-one">Docs &amp; Drive RAG</div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-two">Ask Me Bot AI <span>💬</span></div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-three">Web Widget Live <span>✓</span></div>
+            </div>'''
+    if vtype == "security":
+        return '''<div class="work-visual inventory-visual" aria-hidden="true">
+              <div class="flow-node node-one">Idempotency Key</div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-two">DB Lock &amp; Score <span>✳</span></div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-three">Safe Settlement <span>✓</span></div>
+            </div>'''
     return '''<div class="work-visual automation-visual" aria-hidden="true">
-              <div class="flow-node node-one">New enquiry</div>
+              <div class="flow-node node-one">Incoming Query</div>
               <div class="flow-line"></div>
-              <div class="flow-node node-two">AI processing <span>✳</span></div>
+              <div class="flow-node node-two">Sub-30ms AI Router <span>✳</span></div>
               <div class="flow-line"></div>
-              <div class="flow-node node-three">CRM updated <span>✓</span></div>
+              <div class="flow-node node-three">CRM / Model Sync <span>✓</span></div>
             </div>'''
 
 
@@ -651,15 +668,15 @@ def render_home_body(site: dict, services: list, team: list, projects: list) -> 
       <div class="section-wrap section work-section">
         <div class="section-heading light-heading" data-animate="fade-up">
           <div>
-            <div class="eyebrow">CONCEPT SHOWCASE</div>
-            <h2>Made for real<br><span>workflows.</span></h2>
+            <div class="eyebrow">SELECTED WORK &amp; CONCEPTS</div>
+            <h2>Built for real<br><span>workflows.</span></h2>
           </div>
-          <p>Illustrative concept projects showing how we structure operations dashboards and AI enquiry pipelines. Verified client case studies are added as permissions are confirmed.</p>
+          <p>Explore specialist AI chatbot, routing and B2B engineering work from our team alongside clearly marked Concept Projects.</p>
         </div>
         <div class="work-grid" data-stagger>
           {concept_cards}
         </div>
-        <p class="demo-disclaimer">Clearly labelled as Concept Projects — non-client architectural demos. <a href="/portfolio/" style="color:var(--lime);text-decoration:underline;">View portfolio &amp; concept blueprints →</a></p>
+        <p class="demo-disclaimer">View all 6 engineering projects &amp; concept blueprints — <a href="/portfolio/" style="color:var(--lime);text-decoration:underline;">Open full portfolio →</a></p>
       </div>
     </section>
 
@@ -671,10 +688,13 @@ def render_home_body(site: dict, services: list, team: list, projects: list) -> 
         </div>
         <p>Meet the leadership, software engineering, digital marketing and business development team behind Eluxo and {esc(company["legalName"])}.</p>
       </div>
-      <div class="team-grid team-grid-home" data-stagger>
+      <div class="team-scroll-viewport" data-team-scroll>
+        <div class="team-scroll-track" data-team-track>
 {team_cards}
+        </div>
       </div>
-      <p style="margin-top:28px;margin-bottom:0;"><a class="text-link" href="/team/">View full team profiles &amp; Founder's message <span aria-hidden="true">→</span></a></p>
+      <div class="team-scroll-hint" aria-hidden="true">↔ Scroll down to glide left across our specialists · scroll up to reverse</div>
+      <p style="margin-top:20px;margin-bottom:0;"><a class="text-link" href="/team/">View full team profiles &amp; Founder's message <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section class="section section-wrap" id="industries" style="padding-top:24px;">
@@ -1045,9 +1065,12 @@ def render_team_index(site: dict, team: list) -> str:
         </div>
         <p>Select any team member card to view their dedicated profile page, core skills and verified links.</p>
       </div>
-      <div class="team-grid" data-stagger>
+      <div class="team-scroll-viewport" data-team-scroll>
+        <div class="team-scroll-track" data-team-track>
 {team_cards}
+        </div>
       </div>
+      <div class="team-scroll-hint" aria-hidden="true">↔ Scroll down to glide left across our specialists · scroll up to reverse</div>
     </section>
 
 {render_consultation_strip(site)}'''

@@ -300,6 +300,29 @@
         }
       });
 
+      // 7. Scroll-linked horizontal Team glide (scroll down -> moves left; scroll up -> reverses right)
+      document.querySelectorAll('[data-team-scroll]').forEach((viewport) => {
+        const track = viewport.querySelector('[data-team-track]');
+        if (!track) return;
+        viewport.style.overflow = 'hidden';
+
+        gsap.fromTo(
+          track,
+          { x: 0 },
+          {
+            x: () => -Math.max(0, track.scrollWidth - viewport.clientWidth),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: viewport.closest('section') || viewport,
+              start: 'top 78%',
+              end: 'bottom 22%',
+              scrub: 0.75,
+              invalidateOnRefresh: true
+            }
+          }
+        );
+      });
+
       // Fail-safe check after layout settles
       window.addEventListener('load', () => {
         ScrollTrigger.refresh();
