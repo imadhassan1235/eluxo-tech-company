@@ -246,21 +246,35 @@ h2 span {
   transform: translateX(2px);
 }
 
-/* Subtle scroll animations */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--lime-dark), var(--lime));
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 120;
+  pointer-events: none;
 }
 
-.reveal.is-visible {
+/* Safe scroll animations: visible by default so content never stays hidden if JS fails */
+.reveal,
+[data-animate],
+[data-stagger-item] {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .scroll-progress {
+    display: none;
   }
 
   *,
@@ -269,11 +283,6 @@ h2 span {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
   }
 }
 

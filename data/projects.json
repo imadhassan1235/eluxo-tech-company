@@ -1,0 +1,48 @@
+[
+  {
+    "slug": "inventory-operations-platform",
+    "title": "Inventory & Operations Platform",
+    "category": "Software & Web",
+    "badge": "Concept Project",
+    "isConcept": true,
+    "client": "Illustrative Concept (Non-Client Demo)",
+    "summary": "A centralised operations dashboard concept unifying stock visibility, order workflows and business performance reporting.",
+    "problem": "Multi-channel businesses often track inventory, supplier orders and fulfilment KPIs across disconnected spreadsheets, causing stock discrepancies and slow manual reporting.",
+    "solution": "This concept architecture demonstrates a unified web portal with role-based views, live stock level thresholds, order pipeline tracking and automated reporting summaries.",
+    "technologies": ["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL"],
+    "results": [
+      "Concept Project — illustrative UI and architecture blueprint",
+      "Designed to demonstrate multi-view operations & stock dashboard structure"
+    ],
+    "screenshots": [
+      "/assets/projects/inventory-operations-platform/cover.jpg"
+    ],
+    "visualType": "inventory",
+    "liveUrl": "",
+    "githubUrl": "",
+    "teamMembers": []
+  },
+  {
+    "slug": "lead-workflow-automation",
+    "title": "Lead Workflow Automation",
+    "category": "AI Automation",
+    "badge": "Concept Project",
+    "isConcept": true,
+    "client": "Illustrative Concept (Non-Client Demo)",
+    "summary": "An automated enquiry-to-CRM concept showing AI triage, structured data extraction and instant follow-up routing.",
+    "problem": "Inbound enquiries from website forms, email and messaging channels often sit unread in shared inboxes before anyone manually logs them into a CRM.",
+    "solution": "This concept pipeline captures incoming enquiries via webhook, uses an LLM step to classify intent and urgency, creates a structured CRM record, and triggers a human-reviewed follow-up workflow.",
+    "technologies": ["n8n", "OpenAI", "Webhooks", "HubSpot", "Node.js"],
+    "results": [
+      "Concept Project — illustrative automation pipeline blueprint",
+      "Designed to demonstrate structured enquiry triage and CRM synchronisation"
+    ],
+    "screenshots": [
+      "/assets/projects/lead-workflow-automation/cover.jpg"
+    ],
+    "visualType": "automation",
+    "liveUrl": "",
+    "githubUrl": "",
+    "teamMembers": []
+  }
+]
