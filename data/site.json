@@ -30,7 +30,6 @@
     { "label": "Home", "href": "/" },
     { "label": "Services", "href": "/services/", "hasDropdown": true },
     { "label": "Portfolio", "href": "/portfolio/" },
-    { "label": "Pricing", "href": "/pricing/" },
     { "label": "Team", "href": "/team/" },
     { "label": "Process", "href": "/process/" },
     { "label": "About", "href": "/about/" },
@@ -42,7 +41,6 @@
       { "label": "Our Team", "href": "/team/" },
       { "label": "Our Process", "href": "/process/" },
       { "label": "Portfolio", "href": "/portfolio/" },
-      { "label": "Pricing & Packages", "href": "/pricing/" },
       { "label": "FAQ", "href": "/faq/" },
       { "label": "Careers", "href": "/careers/" },
       { "label": "Insights", "href": "/blog/" },
@@ -118,53 +116,6 @@
       }
     ]
   },
-  "pricingTiers": [
-    {
-      "slug": "starter",
-      "name": "Starter",
-      "price": "From £600",
-      "billing": "One-off setup",
-      "featured": false,
-      "summary": "Best for businesses starting with a single chatbot, workflow automation, or focused website.",
-      "features": [
-        "Focused single-system scope (chatbot, workflow automation or business website)",
-        "Discovery call and written GBP scope before work starts",
-        "Clean deployment with handover documentation",
-        "Direct UK business-hours communication"
-      ],
-      "ctaLabel": "Start with Starter"
-    },
-    {
-      "slug": "growth",
-      "name": "Growth",
-      "price": "From £1,500/mo",
-      "billing": "Ongoing monthly retainer",
-      "featured": true,
-      "summary": "Ongoing monthly growth package combining automation/AI with SEO, social media, or paid marketing.",
-      "features": [
-        "Combined AI automation maintenance and active digital growth execution",
-        "Technical SEO, social content or paid media optimisation",
-        "Conversion tracking with GA4 and clear monthly performance reporting",
-        "Priority iteration across UK, US and global campaigns"
-      ],
-      "ctaLabel": "Choose Growth"
-    },
-    {
-      "slug": "enterprise",
-      "name": "Custom / Enterprise",
-      "price": "Custom Quote",
-      "billing": "Scoped after discovery",
-      "featured": false,
-      "summary": "Tailored web/app builds and multi-system AI integrations scoped after a discovery call.",
-      "features": [
-        "Full-stack custom web or cross-platform iOS & Android app development",
-        "Multi-system AI integrations, RAG pipelines and ERP/CRM syncing",
-        "Dedicated architecture, milestone delivery and QA testing",
-        "Optional ongoing SLA support and maintenance"
-      ],
-      "ctaLabel": "Request Custom Quote"
-    }
-  ],
   "processSteps": [
     {
       "number": "01",
@@ -175,8 +126,8 @@
     {
       "number": "02",
       "title": "Plan",
-      "summary": "We define scope, milestones, tech stack, timeline and fixed GBP deliverables.",
-      "details": "You receive a clear written proposal outlining deliverables, integrations, responsibilities, security considerations and transparent GBP pricing—no hidden surprises."
+      "summary": "We define scope, milestones, tech stack, timeline and clear project deliverables.",
+      "details": "You receive a clear written proposal outlining deliverables, integrations, responsibilities, security considerations and milestone schedules—no hidden surprises."
     },
     {
       "number": "03",
@@ -213,12 +164,12 @@
       "a": "We ground chatbots in your approved business documentation using RAG, enforce clear escalation paths to human team members, validate outputs, and include human-in-the-loop checks where sensitive customer or financial actions are involved."
     },
     {
-      "category": "Pricing & Delivery",
-      "q": "How are projects priced?",
-      "a": "Our Starter projects begin from £600, individual services have transparent starting GBP rates (such as Web Development from £700, Chatbot setups from £500, and AI Integrations from £800), and Growth retainers start from £1,500/mo. Custom web/app and multi-system builds are quoted in GBP after discovery."
+      "category": "Scoping & Delivery",
+      "q": "How do you scope and start a new project?",
+      "a": "Every project begins with a free 30–60 minute discovery call to understand your workflows and requirements. Once aligned, we prepare a clear written proposal outlining deliverables, architecture, timeline and milestones before any build starts."
     },
     {
-      "category": "Pricing & Delivery",
+      "category": "Scoping & Delivery",
       "q": "Do you require long lock-in contracts for monthly services?",
       "a": "No. Scope, notice terms and monthly deliverables for SEO, Social Media Management, Digital Marketing and automation maintenance are agreed transparently in writing before we start."
     },
@@ -230,7 +181,7 @@
     {
       "category": "Support & Ownership",
       "q": "Do you provide ongoing maintenance and support?",
-      "a": "Yes. AI Automation maintenance starts from £250/mo, Chatbot support starts from £150/mo, and tailored software support retainers can be agreed to match your operational needs."
+      "a": "Yes. We provide ongoing AI automation monitoring, chatbot knowledge-base updates and tailored software support retainers matched to your operational needs."
     }
   ],
   "insights": [
