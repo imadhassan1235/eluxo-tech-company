@@ -1,29 +1,884 @@
 [
   {
-    "slug": "ask-me-bot",
-    "title": "Ask Me Bot — Custom AI Knowledge-Base Chatbot",
-    "category": "Chatbot Development",
-    "badge": "Team Portfolio Project",
+    "slug": "midora-ai",
+    "title": "Midora AI — Multi-Model AI Platform for Content, Chat & Workflows",
+    "shortTitle": "Midora AI",
+    "subtitle": "Multi-Model AI Platform for Content Generation, Chat, and Intelligent Workflows",
+    "category": "AI & Chatbots",
+    "badge": "AI SaaS Platform · Video Demo",
     "isConcept": false,
-    "client": "Ehsan Ul Haq Portfolio (imehsan.com)",
-    "summary": "A custom RAG chatbot platform allowing teams to build specialised AI assistants trained on private documents, Google Drive and OneDrive, and embed them on any website.",
-    "problem": "Static documentation and scattered company files leave visitors searching manually for answers, while generic AI chatbots lack private company context.",
-    "solution": "Designed the knowledge-base architecture, document processing pipeline, Google Drive and OneDrive integrations, multi-bot management dashboard with conversation tracking, and a lightweight embeddable website widget.",
-    "technologies": ["OpenAI / RAG", "Google Drive API", "OneDrive API", "Node.js", "Python", "Embeddable Widget"],
-    "results": [
-      "Transforms static internal documents and cloud folders into embeddable 24/7 AI assistants",
-      "Supports multi-bot domain isolation and conversation analytics"
+    "client": "Midora AI",
+    "summary": "An advanced multi-model AI platform unifying OpenAI, Claude, Gemini, and DeepSeek for text, image, and video generation, auto-routing, multi-user group AI chats, and infinite project contexts.",
+    "overview": [
+      "Midora AI is an advanced AI platform designed to unify multiple AI providers into a single system. It enables users to generate content, chat with different AI models, build AI-driven projects, and manage structured knowledge contexts.",
+      "Instead of relying on a single AI provider, Midora AI integrates multiple models such as OpenAI, Claude, Gemini, and DeepSeek, allowing users to choose or automatically route queries to the most suitable model.",
+      "The platform supports text, image, and video generation, along with advanced features like group chats, project contexts, file generation, and AI widgets."
     ],
+    "problem": "Users interacting with multiple AI models face friction from manual model selection, context conflicts in shared group chats, token limit overflows on growing projects, mid-conversation usage cutoffs, non-linear platform abuse, and accidental private data leaks when sharing chats.",
+    "solution": "Built an Auto Mode Routing System, ordered multi-user group chat queues with per-user attribution, a three-layer Project Context Intelligence System, pre-emptive token reservation & progressive warnings, graduated behavioural abuse detection, and an automated sensitive-data redaction sharing pipeline.",
+    "caseStudies": [
+      {
+        "number": "Case Study 01",
+        "title": "Auto Model Routing System",
+        "subtitle": "Selecting the Right AI Model for Every Query",
+        "problem": "Users interact with different types of queries such as coding, creative writing, summarization, or long-form analysis. Each AI model performs differently depending on the task, but manually selecting a model creates friction and poor user experience.",
+        "problemPoints": [
+          "Higher cost",
+          "Lower response quality",
+          "Inconsistent outputs",
+          "Slower workflows"
+        ],
+        "solution": "We built an Auto Mode Routing System that intelligently selects the most suitable AI model based on the user query without adding noticeable latency.",
+        "solutionPoints": [
+          "Query complexity",
+          "Cost efficiency",
+          "Model capability strengths",
+          "Response type requirements"
+        ],
+        "impact": [
+          "Improved response quality across different query types",
+          "Reduced cost per request",
+          "Seamless user experience without manual model selection",
+          "Faster decision-to-response pipeline"
+        ]
+      },
+      {
+        "number": "Case Study 02",
+        "title": "Multi-User Group AI Chats",
+        "subtitle": "Maintaining Context in Shared AI Conversations",
+        "problem": "When multiple users interact with a shared AI simultaneously, naive queues cause context conflicts, overwritten conversation state, and confusing AI responses.",
+        "problemPoints": [
+          "Conversation coherence across multiple participants",
+          "User attribution in shared history",
+          "Balanced context usage under concurrency"
+        ],
+        "solution": "We designed a structured group chat system for AI conversations with ordered concurrency handling.",
+        "solutionPoints": [
+          "Ordered message queues",
+          "Per-user attribution in context",
+          "Controlled context budgeting per participant",
+          "Batched message processing"
+        ],
+        "impact": [
+          "Stable multi-user AI conversations",
+          "Clear attribution of responses",
+          "Improved collaboration in shared AI sessions",
+          "No context corruption under high concurrency"
+        ]
+      },
+      {
+        "number": "Case Study 03",
+        "title": "Project Context Intelligence System",
+        "subtitle": "Context Growth Breaking AI Limits",
+        "problem": "Project-based AI contexts grow continuously over time as users add conversations and documents, leading to token limit overflow, high inference cost, and loss of historical context.",
+        "problemPoints": [
+          "Token limit overflow",
+          "High inference cost",
+          "Loss of important historical context"
+        ],
+        "solution": "We implemented a three-layer context system where context is dynamically selected based on query relevance.",
+        "solutionPoints": [
+          "Core persistent context (always included)",
+          "Smart summarized memory (compressed insights)",
+          "Live conversation window (recent interactions)"
+        ],
+        "impact": [
+          "Infinite scalable project memory",
+          "Reduced token usage",
+          "Faster AI responses",
+          "Preserved long-term project intelligence"
+        ]
+      },
+      {
+        "number": "Case Study 04",
+        "title": "Subscription & Usage Control System",
+        "subtitle": "Preventing Mid-Conversation Cutoffs",
+        "problem": "Users hitting limits mid-response caused broken conversations, poor user experience, and confusion about usage rules.",
+        "problemPoints": [
+          "Broken conversations mid-stream",
+          "Poor user experience",
+          "Confusion about usage rules"
+        ],
+        "solution": "We built a pre-emptive subscription control system that manages quotas gracefully before execution.",
+        "solutionPoints": [
+          "Token reservation before request execution",
+          "Real-time usage tracking",
+          "Progressive limit warnings (75%, 90%, 100%)",
+          "Smart upgrade suggestions"
+        ],
+        "impact": [
+          "No interrupted AI responses",
+          "Transparent usage system",
+          "Better conversion to paid plans",
+          "Improved platform reliability"
+        ]
+      },
+      {
+        "number": "Case Study 05",
+        "title": "Abuse Detection & Platform Protection",
+        "subtitle": "Differentiating Power Users from Abusers",
+        "problem": "Simple rate limits were ineffective because power users were incorrectly flagged, bots could bypass naive thresholds, and abuse patterns were non-linear.",
+        "problemPoints": [
+          "Power users incorrectly flagged",
+          "Bots bypassing naive volume thresholds",
+          "Non-linear abuse patterns"
+        ],
+        "solution": "We implemented a behavior-based detection system with a graduated response workflow (Throttle, Verify, Suspend, Deactivate).",
+        "solutionPoints": [
+          "Usage patterns & cross-account signals",
+          "Session behavior entropy",
+          "Request timing consistency",
+          "Graduated response: Throttle, Verify, Suspend, Deactivate"
+        ],
+        "impact": [
+          "Reduced platform abuse",
+          "Protected API costs",
+          "No disruption for legitimate users",
+          "Smarter enforcement logic"
+        ]
+      },
+      {
+        "number": "Case Study 06",
+        "title": "Secure Chat Sharing System",
+        "subtitle": "Sharing AI Chats Without Exposing Private Context",
+        "problem": "Shared AI conversations could unintentionally expose private project data, internal documents, and sensitive context used in responses.",
+        "problemPoints": [
+          "Private project data exposure",
+          "Internal documents leakage",
+          "Sensitive context in responses"
+        ],
+        "solution": "We built a secure sharing system with automated scanning, redaction, and link controls.",
+        "solutionPoints": [
+          "Scans shared content for sensitive context",
+          "Redacts private project data",
+          "Shows context transparency warnings",
+          "Supports expiring and revocable share links"
+        ],
+        "impact": [
+          "Safe external sharing of conversations",
+          "Full user control over shared data",
+          "Improved trust and enterprise readiness",
+          "Prevented data leakage from AI responses"
+        ]
+      }
+    ],
+    "technologies": ["OpenAI", "Claude", "Gemini", "DeepSeek", "Auto AI Router", "Three-Layer RAG", "SaaS Architecture", "Node.js", "Python"],
+    "results": [
+      "Unified OpenAI, Claude, Gemini & DeepSeek into one intelligent multi-model platform",
+      "Delivered text, image & video generation with sub-second Auto Model Routing",
+      "Eliminated mid-stream quota cutoffs and protected API costs with behavioural abuse scoring",
+      "Enabled safe enterprise collaboration via multi-user group chats and redacted sharing"
+    ],
+    "highlights": {
+      "Type": "AI SaaS Platform",
+      "Domain": "Artificial Intelligence / Multi-Model Systems",
+      "Industry": "Enterprise AI / Content Generation",
+      "Core Focus": "AI Routing, Multi-Model Integration, Context Systems, SaaS Architecture, AI Governance",
+      "Role": "Full Stack AI Engineer"
+    },
+    "screenshots": [],
+    "visualType": "midora",
+    "videoUrl": "https://drive.google.com/file/d/1q7KRmB5CBZNCNG-Ze5ts36Btk8r_DCKy/view?pli=1",
+    "liveUrl": "",
+    "githubUrl": "",
+    "teamMembers": ["ehsan-ul-haq"]
+  },
+  {
+    "slug": "ask-me-bot",
+    "title": "Ask Me Bot — Custom AI Chatbot Platform for Private Knowledge",
+    "shortTitle": "Ask Me Bot",
+    "subtitle": "Custom AI Chatbot Platform for Private Knowledge and Embeddable Assistants",
+    "category": "AI & Chatbots",
+    "badge": "AI SaaS Platform · Video Demo",
+    "isConcept": false,
+    "client": "Ask Me Bot",
+    "summary": "A customizable AI chatbot platform that trains specialized embeddable assistants on private documents, Google Drive, and OneDrive with full behavior control and conversation tracking.",
+    "overview": [
+      "Ask Me Bot is a customizable AI chatbot platform that enables users and organizations to create intelligent chatbots trained on their own data. It allows users to upload documents, connect external data sources, and build multiple specialized AI bots that can be embedded into any website using a simple script.",
+      "The platform is designed to transform static knowledge into interactive AI assistants that can answer questions, guide users, and provide contextual insights based on private or connected data sources."
+    ],
+    "problem": "Most AI chat solutions are either generic or not customizable enough for business use. Organizations often have internal documents, cloud files, and knowledge bases spread across multiple systems, with no simple way to turn this information into interactive AI assistants.",
+    "problemPoints": [
+      "Lack of customizable AI chatbots trained on private data.",
+      "Difficulty connecting external knowledge sources like cloud drives.",
+      "No easy way to embed AI assistants into websites.",
+      "Limited control over chatbot behavior and responses.",
+      "No visibility into how users interact with AI chatbots.",
+      "Need for multiple specialized bots for different use cases."
+    ],
+    "solution": "Ask Me Bot solves this by providing a flexible platform where users can upload data, connect Google Drive and OneDrive, create multiple independent AI chatbots tailored to specific knowledge domains, customize personality and response rules, and embed them anywhere with a lightweight script.",
+    "featureGroups": [
+      {
+        "title": "Knowledge Base Management",
+        "items": [
+          "Upload documents and internal content.",
+          "Build structured AI-ready knowledge bases.",
+          "Organize data for different chatbot use cases."
+        ]
+      },
+      {
+        "title": "Data Integrations",
+        "items": [
+          "Google Drive integration.",
+          "OneDrive integration.",
+          "External document syncing.",
+          "Unified access to distributed knowledge sources."
+        ]
+      },
+      {
+        "title": "AI Chat & Multi-Bot Creation",
+        "items": [
+          "Chat with uploaded or connected data using natural language.",
+          "Context-aware AI responses with intelligent retrieval.",
+          "Create multiple AI chatbots per account with independent behavior."
+        ]
+      },
+      {
+        "title": "Embeddable Widgets & Conversation Tracking",
+        "items": [
+          "Generate lightweight chatbot embed scripts for any website.",
+          "View chatbot conversations and monitor embedded bot interactions.",
+          "Define chatbot personality, tone, and domain-specific AI rules."
+        ]
+      }
+    ],
+    "contributions": [
+      "Designing knowledge base architecture and document ingestion workflows.",
+      "Integrating external platforms like Google Drive and OneDrive.",
+      "Building AI chat functionality over private data.",
+      "Developing multi-bot management system and embeddable chatbot widget.",
+      "Implementing conversation tracking, analytics, and AI behavior configuration.",
+      "Developing scalable backend services for AI workflows."
+    ],
+    "technologies": ["OpenAI / RAG", "Google Drive API", "OneDrive API", "Embeddable Widget", "Node.js", "Python"],
+    "results": [
+      "Simplified access to organizational knowledge and reduced manual document searching",
+      "Enabled AI-powered customer and internal support via lightweight embeddable widgets",
+      "Allowed creation of multiple specialized AI assistants per account",
+      "Automated repetitive queries and made AI deployment accessible to non-technical users"
+    ],
+    "highlights": {
+      "Type": "AI SaaS Platform",
+      "Domain": "Artificial Intelligence / Chatbot Systems",
+      "Industry": "Enterprise AI / Customer Support / Knowledge Management",
+      "Core Focus": "AI Chatbots, Knowledge Bases, Data Integration, Embedding, SaaS Platform",
+      "Role": "Full Stack Developer"
+    },
     "screenshots": [],
     "visualType": "chatbot",
+    "videoUrl": "https://drive.google.com/file/d/1l27u362DEJPYsa1lB76y4DbQxMZB4Z9p/view",
     "liveUrl": "https://imehsan.com/",
+    "githubUrl": "",
+    "teamMembers": ["ehsan-ul-haq"]
+  },
+  {
+    "slug": "workbot",
+    "title": "Workbot — AI-Powered Enterprise Knowledge Chatbot Platform",
+    "shortTitle": "Workbot",
+    "subtitle": "AI-Powered Enterprise Chatbot Platform for Private Knowledge and Intelligent Assistants",
+    "category": "AI & Chatbots",
+    "badge": "Enterprise AI Platform · Video Demo",
+    "isConcept": false,
+    "client": "Workbot",
+    "summary": "An enterprise ChatGPT-inspired AI platform enabling organizations to centralize internal documents, sync Google Drive and OneDrive, and deploy specialized departmental AI widgets.",
+    "overview": [
+      "Workbot is an AI-powered chatbot platform designed for organizations to create intelligent assistants trained on their private data. It enables businesses to centralize knowledge, connect external data sources, and interact with their information through natural language conversations.",
+      "Inspired by modern AI systems like ChatGPT, Workbot extends the concept into an enterprise environment where companies can build multiple AI chatbots, embed them into websites, and control their behavior based on different knowledge bases and use cases."
+    ],
+    "problem": "Organizations store valuable information across file storage systems, internal documents, and cloud drives, leaving knowledge scattered and difficult to access quickly.",
+    "problemPoints": [
+      "No unified way to access organizational knowledge through natural language.",
+      "Data scattered across platforms like Google Drive and OneDrive.",
+      "Lack of customizable AI assistants for different departments or use cases.",
+      "Difficulty embedding AI into external websites or internal tools.",
+      "Limited visibility into AI chatbot interactions and behavior control."
+    ],
+    "solution": "Workbot provides a centralized AI layer where organizations upload internal documents or connect Google Drive and OneDrive, build multiple department-specific chatbots, embed AI widgets on websites and internal tools, and govern response styles and conversation history.",
+    "featureGroups": [
+      {
+        "title": "Enterprise Knowledge Base & Integrations",
+        "items": [
+          "Upload internal organizational data into structured knowledge bases.",
+          "Connect Google Drive and OneDrive with extendable source architecture.",
+          "Sync external documents into AI knowledge systems."
+        ]
+      },
+      {
+        "title": "Custom AI Chatbots & Behavior Control",
+        "items": [
+          "Create multiple AI chatbots per organization for different departments.",
+          "Customize chatbot personality, response rules, and tone per knowledge base.",
+          "Natural language chat with context-aware intelligent retrieval."
+        ]
+      },
+      {
+        "title": "Widget Embedding & Conversation Monitoring",
+        "items": [
+          "Create embeddable AI chatbot widgets for external websites.",
+          "View chatbot conversation history and track widget interactions.",
+          "Analyze usage patterns and queries to improve knowledge quality."
+        ]
+      }
+    ],
+    "contributions": [
+      "Designing and implementing knowledge base architecture and document ingestion workflows.",
+      "Integrating external platforms like Google Drive and OneDrive.",
+      "Developing AI chat system for context-based responses and multi-bot management.",
+      "Implementing chatbot widget embedding, conversation tracking, and analytics.",
+      "Designing AI behavior configuration and scalable backend services."
+    ],
+    "technologies": ["Enterprise RAG", "Google Drive Sync", "OneDrive Sync", "Embeddable Widgets", "Node.js", "Python"],
+    "results": [
+      "Reduced time spent searching for internal organizational information",
+      "Improved accessibility of distributed data sources across departments",
+      "Provided external-facing AI support through lightweight website widgets",
+      "Created a scalable foundation for enterprise AI adoption"
+    ],
+    "highlights": {
+      "Type": "AI SaaS Platform",
+      "Domain": "Artificial Intelligence / Knowledge Management",
+      "Industry": "Enterprise AI / Productivity Tools",
+      "Core Focus": "AI Chatbots, Knowledge Bases, Data Integration, Embedding Systems, Enterprise AI",
+      "Role": "Full Stack Developer"
+    },
+    "screenshots": [],
+    "visualType": "workbot",
+    "videoUrl": "https://drive.google.com/file/d/1mNOOlw2jAtYZz5tGLoBgVlXLOWT3CFif/view",
+    "liveUrl": "",
+    "githubUrl": "",
+    "teamMembers": ["ehsan-ul-haq"]
+  },
+  {
+    "slug": "one-sale",
+    "title": "One Sale — B2B Bulk Food Ordering & Agent Management Platform",
+    "shortTitle": "One Sale",
+    "subtitle": "B2B Bulk Food Ordering & Agent Management Platform",
+    "category": "E-Commerce & B2B",
+    "badge": "Full Stack B2B · Video Demo",
+    "isConcept": false,
+    "client": "One Sale",
+    "summary": "A wholesale B2B food ordering platform built for sales agents managing multiple retail shop customers, bulk carts, wishlists, payments, and centralized admin oversight.",
+    "overview": [
+      "One Sale is a B2B food ordering platform designed for agents who place bulk orders on behalf of their customers. It streamlines wholesale food purchasing, customer management, payment tracking, and order lifecycle handling in a single system.",
+      "The platform is built for agent-driven commerce, where users act as intermediaries between suppliers and retail shop owners, managing multiple customers and high-volume orders efficiently."
+    ],
+    "problem": "Traditional food ordering systems are built for direct-to-consumer orders and do not support agent-based wholesale workflows across multiple retail shops.",
+    "problemPoints": [
+      "No structured system for agents managing multiple customer shops.",
+      "Difficulty placing and tracking bulk orders per customer.",
+      "Lack of visibility into payment status and order history.",
+      "No centralized management of customer relationships.",
+      "Limited admin control over agent activity, carts, and transactions."
+    ],
+    "solution": "One Sale introduces a structured B2B platform where agents maintain multiple customer shop records, manage wishlists and bulk carts, place orders on behalf of shops, and admins gain complete visibility into users, sessions, carts, orders, and payment gateways.",
+    "featureGroups": [
+      {
+        "title": "Agent (User) Features",
+        "items": [
+          "Create and manage agent accounts and customer/shop details.",
+          "Add food items to wishlist and bulk items to cart.",
+          "Place bulk food orders for customers and track order history.",
+          "Manage multiple customer workflows seamlessly."
+        ]
+      },
+      {
+        "title": "Admin Features",
+        "items": [
+          "Manage food products and categories.",
+          "Monitor bulk orders, transactions, carts, and wishlist activity.",
+          "Manage agent accounts and view/manage active user sessions.",
+          "Payment gateway monitoring and full order lifecycle oversight."
+        ]
+      }
+    ],
+    "contributions": [
+      "Designing B2B agent-based ordering architecture and customer management workflows.",
+      "Building bulk cart, wishlist, and order processing logic.",
+      "Creating admin dashboard modules for system, session, and user activity monitoring.",
+      "Supporting payment tracking, order lifecycle management, and scalable backend services."
+    ],
+    "technologies": ["React", "Next.js", "Node.js", "B2B Ordering", "Payment Gateways", "Session Monitoring"],
+    "results": [
+      "Simplified bulk ordering for agents managing multiple retail shops",
+      "Improved visibility into customer-wise transactions and payment tracking",
+      "Reduced manual effort in managing wholesale food distribution",
+      "Centralized administration of agents, sessions, and commerce operations"
+    ],
+    "highlights": {
+      "Type": "Full Stack B2B Web Application",
+      "Domain": "Food Distribution / Wholesale Commerce",
+      "Industry": "B2B Food Tech / Supply Chain",
+      "Core Focus": "Agent Management, Bulk Ordering, Customer Tracking, Payments, Admin Control",
+      "Role": "Full Stack Developer"
+    },
+    "screenshots": [],
+    "visualType": "inventory",
+    "videoUrl": "https://drive.google.com/file/d/1xDaer6cYh0WpsDmuUE1zzuSw3aJ5b6vF/view",
+    "liveUrl": "",
+    "githubUrl": "",
+    "teamMembers": ["ehsan-ul-haq"]
+  },
+  {
+    "slug": "capone-food",
+    "title": "Capone Food — Retail Food Delivery & Bulk Ordering Platform",
+    "shortTitle": "Capone Food",
+    "subtitle": "Retail Food Delivery & Bulk Ordering Platform",
+    "category": "E-Commerce & B2B",
+    "badge": "Full Stack Web App · Video Demo",
+    "isConcept": false,
+    "client": "Capone Food",
+    "summary": "A full-stack food delivery and bulk ordering storefront featuring category browsing, promotional offers, wishlists, bulk cart operations, and complete admin session/payment oversight.",
+    "overview": [
+      "Capone Food is a full-stack retail food delivery platform designed to simplify bulk and individual food ordering for users while giving administrators full control over product management, orders, and customer activity.",
+      "The platform focuses on providing an efficient browsing and ordering experience across multiple food categories, with support for promotions, wishlist management, and bulk purchasing workflows."
+    ],
+    "problem": "Traditional food delivery apps are optimized for single small orders and struggle with bulk ordering, promotional pricing, structured catalog browsing, and centralized admin visibility.",
+    "problemPoints": [
+      "Lack of efficient bulk ordering workflows for food items.",
+      "Limited support for structured food categories and promotions.",
+      "Difficulty managing large order volumes in a single system.",
+      "No centralized visibility into carts, wishlists, sessions, and payments."
+    ],
+    "solution": "Capone Food delivers a unified retail and bulk food ordering system where shoppers browse structured categories, apply promotions, manage wishlists and bulk carts, while admins oversee products, active sessions, carts, and payment workflows.",
+    "featureGroups": [
+      {
+        "title": "User Features",
+        "items": [
+          "User account creation, authentication, and structured category browsing.",
+          "Add food items to wishlist and bulk operations in cart.",
+          "Place bulk food orders, apply promotional offers, and manage orders."
+        ]
+      },
+      {
+        "title": "Admin Features",
+        "items": [
+          "Manage food products, categories, and promotional offers.",
+          "Track orders, monitor carts and wishlist activity, and view active sessions.",
+          "Payment gateway monitoring and system-wide operational visibility."
+        ]
+      }
+    ],
+    "contributions": [
+      "Building food catalog, category management, wishlist, and bulk cart systems.",
+      "Developing order placement, processing workflows, and checkout UX.",
+      "Creating admin dashboard modules for sessions, carts, and payment gateway workflows."
+    ],
+    "technologies": ["Full Stack Web", "React", "Node.js", "Bulk Cart Logic", "Promotions", "Payment Gateways"],
+    "results": [
+      "Simplified bulk and individual food ordering in one scalable platform",
+      "Improved customer engagement through promotions and wishlist flows",
+      "Streamlined order, session, and payment management for administrators"
+    ],
+    "highlights": {
+      "Type": "Full Stack Web Application",
+      "Domain": "Food Delivery / Retail Commerce",
+      "Industry": "Food Tech / E-Commerce",
+      "Core Focus": "Bulk Ordering, Food Retail System, Cart & Wishlist, Admin Management, Payments",
+      "Role": "Full Stack Developer"
+    },
+    "screenshots": [],
+    "visualType": "ecommerce",
+    "videoUrl": "https://drive.google.com/file/d/1iHBvz1ic2L8ZfsmEGFkLTT7TeVHHnbF0/view",
+    "liveUrl": "",
+    "githubUrl": "",
+    "teamMembers": ["ehsan-ul-haq"]
+  },
+  {
+    "slug": "connect",
+    "title": "Connect — Real-Time Team Communication & Collaboration Platform",
+    "shortTitle": "Connect",
+    "subtitle": "A Real-Time Communication & Collaboration Platform for Teams",
+    "category": "SaaS & Workflows",
+    "badge": "Full Stack SaaS · Video Demo",
+    "isConcept": false,
+    "client": "Connect",
+    "summary": "An all-in-one team communication workspace uniting real-time messaging, threaded channels, 1:1 & group video calls, call recording, file previews, presence indicators, and scheduling.",
+    "overview": [
+      "Connect is a full-stack communication and collaboration platform built to help organizations communicate, collaborate, and manage meetings in one centralized workspace.",
+      "Inspired by workplace communication tools, the platform combined real-time messaging, video calling, file sharing, team collaboration, and appointment scheduling into a single product."
+    ],
+    "problem": "Teams relying on separate apps for chat, video meetings, file sharing, and scheduling suffer from fragmented workflows, context switching, and poor visibility.",
+    "problemPoints": [
+      "Teams using multiple apps for chat, video meetings, and scheduling.",
+      "Difficulty managing conversations inside large channels or groups.",
+      "Limited context during meetings when chat and files were separate.",
+      "Lack of integrated scheduling and real-time online presence."
+    ],
+    "solution": "Built a real-time collaboration workspace unifying channels, DMs, threaded replies, emoji reactions, file previews, 1:1/group/channel video calls with recording and live call chat, real-time presence, and integrated appointment booking.",
+    "featureGroups": [
+      {
+        "title": "Messaging & Collaboration",
+        "items": [
+          "Direct messages, team channels, and private or group conversations.",
+          "Mentions, replies, thread-based discussions, and emoji reactions."
+        ]
+      },
+      {
+        "title": "Video Calling & Meetings",
+        "items": [
+          "One-to-one, group, and channel-based video calls.",
+          "In-call messaging support and call recording for future access."
+        ]
+      },
+      {
+        "title": "File Sharing, Presence & Scheduling",
+        "items": [
+          "Upload and preview documents directly inside conversations.",
+          "Real-time online/offline presence indicators.",
+          "Book appointments directly with team members via Scheduling integration."
+        ]
+      }
+    ],
+    "contributions": [
+      "Building real-time chat, channel, group, DM, thread, mention, and emoji workflows.",
+      "Supporting file upload/previews and real-time presence tracking.",
+      "Developing video call interactions, in-call chat, call recording, and scheduling integration."
+    ],
+    "technologies": ["WebRTC / Video Calls", "WebSockets", "Real-Time Chat", "Call Recording", "Node.js", "React"],
+    "results": [
+      "Reduced dependency on multiple disconnected communication apps",
+      "Accelerated team collaboration with organized threads and channels",
+      "Eliminated context switching between chat, meetings, files, and scheduling"
+    ],
+    "highlights": {
+      "Type": "Full Stack SaaS Application",
+      "Domain": "Communication / Collaboration / Productivity",
+      "Industry": "Enterprise SaaS / Team Collaboration",
+      "Core Focus": "Real-Time Messaging, Video Calling, File Sharing, Scheduling Integration, Team Collaboration",
+      "Role": "Full Stack Developer"
+    },
+    "screenshots": [],
+    "visualType": "connect",
+    "videoUrl": "https://drive.google.com/file/d/1wvi-R7BHEws-uCVRllMhTDF2UL94OviA/view",
+    "liveUrl": "",
+    "githubUrl": "",
+    "teamMembers": ["ehsan-ul-haq"]
+  },
+  {
+    "slug": "scheduling",
+    "title": "Scheduling — Intelligent Appointment Booking & Calendar Platform",
+    "shortTitle": "Scheduling",
+    "subtitle": "An Intelligent Appointment Booking & Calendar Management Platform",
+    "category": "SaaS & Workflows",
+    "badge": "AI Scheduling SaaS · Video Demo",
+    "isConcept": false,
+    "client": "Scheduling",
+    "summary": "A smart multi-calendar appointment platform with timezone availability, public booking links, Google Meet / Zoom / 8x8 / Connect integrations, and AI-generated context-aware booking questions.",
+    "overview": [
+      "Scheduling is a full-stack appointment booking and calendar management platform built to help professionals and businesses manage bookings, availability, and meeting workflows in a flexible and organized way.",
+      "The platform allowed users to create multiple custom calendars, define availability in different time zones, generate public booking links, connect video tools, and adapt booking questions using AI based on uploaded knowledge sources."
+    ],
+    "problem": "Basic scheduling apps struggle with multi-calendar service routing, multi-timezone availability, time-off conflict prevention, meeting tool automation, and domain-specific pre-booking preparation.",
+    "problemPoints": [
+      "Managing multiple calendars and public booking flows for different services.",
+      "Handling availability across time zones and time-off conflicts.",
+      "Integrating Google Meet, Zoom, 8x8, and internal video tools.",
+      "Personalizing pre-booking forms based on business expertise and documents."
+    ],
+    "solution": "Built a centralized scheduling platform combining multi-calendar rules, timezone conversion, automated meeting links (Google Meet, Zoom, 8x8, Connect), custom forms, and AI-assisted dynamic pre-booking question generation grounded in linked business documents.",
+    "featureGroups": [
+      {
+        "title": "Calendar & Availability Controls",
+        "items": [
+          "Create multiple custom calendars with unique public booking URLs.",
+          "Define working hours, time-off days, conflict prevention, and multi-timezone support."
+        ]
+      },
+      {
+        "title": "Third-Party Meeting Integrations",
+        "items": [
+          "Automated meeting creation with Google Meet, Zoom, 8x8, and Connect App."
+        ]
+      },
+      {
+        "title": "Custom Forms & AI-Powered Booking Experience",
+        "items": [
+          "Build custom pre-booking questions and dynamic appointment forms.",
+          "Configure AI by calendar type & expertise, link documents, and generate smart pre-meeting questions."
+        ]
+      }
+    ],
+    "contributions": [
+      "Building multi-calendar architecture, public booking URLs, and timezone scheduling logic.",
+      "Integrating Google Meet, Zoom, 8x8, and Connect meeting providers.",
+      "Supporting custom booking forms and AI-based question generation workflows."
+    ],
+    "technologies": ["Multi-Timezone Engine", "Google Meet API", "Zoom API", "8x8", "AI Question Generation", "Node.js"],
+    "results": [
+      "Eliminated manual scheduling back-and-forth and timezone conflicts",
+      "Improved meeting preparation with AI-generated domain-specific questions",
+      "Streamlined multi-calendar management across distributed teams"
+    ],
+    "highlights": {
+      "Type": "Full Stack SaaS Application",
+      "Domain": "Scheduling / Productivity / Automation",
+      "Industry": "SaaS / Workflow Management",
+      "Core Focus": "Appointment Booking, Calendar Management, AI Workflows, Integrations, Timezone Scheduling",
+      "Role": "Full Stack Developer"
+    },
+    "screenshots": [],
+    "visualType": "scheduling",
+    "videoUrl": "https://drive.google.com/file/d/13-Sb-UfEccqc8NcE52KX0_TArcuSsR_F/view",
+    "liveUrl": "",
+    "githubUrl": "",
+    "teamMembers": ["ehsan-ul-haq"]
+  },
+  {
+    "slug": "tatoo",
+    "title": "Tatoo — Digital Marketplace for Tattoo Designs & Creative Stickers",
+    "shortTitle": "Tatoo",
+    "subtitle": "A Digital Marketplace for Tattoo Designs & Creative Stickers",
+    "category": "E-Commerce & B2B",
+    "badge": "Marketplace · Video Demo",
+    "isConcept": false,
+    "client": "Tatoo",
+    "summary": "A focused e-commerce marketplace for tattoo-inspired stickers and creative designs featuring smart filtering, wishlists, PayPal & Stripe checkout, and a centralized store operations dashboard.",
+    "overview": [
+      "Tatoo is a full-stack marketplace platform built for users who want to explore, purchase, and manage tattoo-inspired stickers and creative design products in a simple online shopping experience.",
+      "It pairs fast design discovery and PayPal/Stripe checkout with a backend admin dashboard for managing stickers, categories, customer sessions, carts, and orders."
+    ],
+    "problem": "Niche creative marketplaces often suffer from poor design filtering, fragmented checkout flows, and limited admin visibility into customer carts, wishlists, and sessions.",
+    "problemPoints": [
+      "Making design discovery effortless via filtering and categorization.",
+      "Supporting wishlist, cart, and trusted online payment options.",
+      "Centralizing inventory, customer sessions, carts, and order tracking."
+    ],
+    "solution": "Built a lightweight marketplace with category browsing, design filtering, wishlist and cart persistence, PayPal and Stripe integrations, and a full admin dashboard.",
+    "featureGroups": [
+      {
+        "title": "Customer & Payment Experience",
+        "items": [
+          "Browse, filter, and explore categorized tattoo and sticker designs.",
+          "Wishlist saving, smooth cart management, and order tracking.",
+          "Secure online checkout via PayPal and Stripe."
+        ]
+      },
+      {
+        "title": "Admin Store Operations",
+        "items": [
+          "Add and manage stickers, categories, and order lifecycles.",
+          "Monitor customer carts, wishlists, user sessions, and payment gateways."
+        ]
+      }
+    ],
+    "contributions": [
+      "Building product browsing, filtering, cart, and wishlist workflows.",
+      "Implementing PayPal and Stripe payment integrations.",
+      "Developing admin dashboard modules for categories, sessions, and order management."
+    ],
+    "technologies": ["PayPal", "Stripe", "React", "Node.js", "E-Commerce", "Admin Analytics"],
+    "results": [
+      "Improved product discoverability for niche creative designs",
+      "Increased conversion engagement through wishlist and smooth checkout flows",
+      "Reduced admin overhead with centralized session and order management"
+    ],
+    "highlights": {
+      "Type": "Full Stack Marketplace Application",
+      "Domain": "E-Commerce / Marketplace",
+      "Industry": "Creative Commerce / Design Products",
+      "Core Focus": "Product Discovery, Cart & Wishlist, Payments, Admin Management, Marketplace Operations",
+      "Role": "Full Stack Developer"
+    },
+    "screenshots": [],
+    "visualType": "ecommerce",
+    "videoUrl": "https://drive.google.com/file/d/1zWAXFg2GKNfVKgATSxGiX0TR_gePi764/view",
+    "liveUrl": "",
+    "githubUrl": "",
+    "teamMembers": ["ehsan-ul-haq"]
+  },
+  {
+    "slug": "lego-art",
+    "title": "Lego Art — Creative Platform for LEGO-Inspired Digital Artwork",
+    "shortTitle": "Lego Art",
+    "subtitle": "A Creative Digital Platform for Building LEGO-Inspired Artwork",
+    "category": "Creative Platforms",
+    "badge": "Creative Web App · Video Demo",
+    "isConcept": false,
+    "client": "Lego Art",
+    "summary": "An interactive canvas web app for designing LEGO-inspired mosaic artwork using custom brushes, color palettes, and automated image-to-LEGO-art conversion with post-generation editing.",
+    "overview": [
+      "Lego Art is a creative web application built for LEGO art lovers who want to design digital artwork in a simple and fun way. The platform allows users to create custom LEGO-style art using a digital drawing board, choose different brushes and colors, and transform uploaded images into LEGO-inspired designs.",
+      "It gave hobbyists a lightweight, accessible creative space without needing complex graphic design software."
+    ],
+    "problem": "General graphic design tools are complicated, expensive, and not optimized for block-based LEGO mosaic creation or post-conversion block editing.",
+    "problemPoints": [
+      "No dedicated lightweight platform for LEGO-style digital art.",
+      "Limited tools for converting normal photos into editable LEGO designs.",
+      "Need for an intuitive drawing board focused on creative experimentation."
+    ],
+    "solution": "Built an interactive canvas drawing board with multiple brushes and color palettes paired with an image-to-LEGO-art conversion pipeline where generated mosaics remain fully editable.",
+    "featureGroups": [
+      {
+        "title": "Interactive Drawing & Customization",
+        "items": [
+          "Smooth canvas-based digital drawing board.",
+          "Multiple brush options and curated color palette selection.",
+          "Fine-tune and modify created designs freely."
+        ]
+      },
+      {
+        "title": "Image-to-LEGO Art Conversion",
+        "items": [
+          "Upload custom images and convert them into block-based LEGO-style art.",
+          "Continue editing and refining converted artwork after generation."
+        ]
+      }
+    ],
+    "contributions": [
+      "Building the interactive canvas drawing board, brush tools, and color palette selection.",
+      "Creating image upload, processing, and image-to-LEGO-art conversion workflows.",
+      "Supporting smooth post-conversion editing and scalable backend processing."
+    ],
+    "technologies": ["HTML5 Canvas", "Image Processing", "React", "Node.js", "Creative Tools"],
+    "results": [
+      "Made LEGO-style digital mosaic creation effortless for hobbyists",
+      "Combined automated image conversion with full manual brush editing",
+      "Removed dependency on heavy, expensive graphic design suites"
+    ],
+    "highlights": {
+      "Type": "Creative Web Application",
+      "Domain": "Digital Art / Creative Tools",
+      "Industry": "Design Tech / Hobby Platforms",
+      "Core Focus": "Drawing Tools, Image Processing, Customization, Creative Workflows",
+      "Role": "Full Stack Developer"
+    },
+    "screenshots": [],
+    "visualType": "creative",
+    "videoUrl": "https://drive.google.com/file/d/1NkmLQww8n6IsymmI7kC4QLnWKSHv53ju/view",
+    "liveUrl": "",
+    "githubUrl": "",
+    "teamMembers": ["ehsan-ul-haq"]
+  },
+  {
+    "slug": "black-acre",
+    "title": "Black Acre — HR & Workforce Task Performance Platform",
+    "shortTitle": "Black Acre",
+    "subtitle": "Human Resource & Workforce Management Platform for Task Tracking and Employee Performance",
+    "category": "SaaS & Workflows",
+    "badge": "HR & Workforce SaaS · Video Demo",
+    "isConcept": false,
+    "client": "Black Acre",
+    "summary": "A centralized HR and workforce management system combining role-based employee administration, weekly task dashboards, accountability tracking, and management performance analytics.",
+    "overview": [
+      "Black Acre is a workforce and human resource management platform designed to help organizations manage employees, assign tasks, track productivity, and improve operational visibility across teams.",
+      "Inspired by collaborative workflow platforms like Jira and communication-driven enterprise systems, it centralizes employee management, weekly deliverables, and performance monitoring in one scalable platform."
+    ],
+    "problem": "Fragmented HR and task tools cause unclear task ownership, poor visibility into weekly employee workloads, and difficulty measuring team productivity.",
+    "problemPoints": [
+      "Lack of centralized employee and task management.",
+      "Poor visibility into employee weekly workload and deliverables.",
+      "Challenges monitoring task completion, accountability, and performance."
+    ],
+    "solution": "Built a unified HR and workforce platform with structured task assignment, weekly employee dashboards, role-based access control, and management productivity insights.",
+    "featureGroups": [
+      {
+        "title": "Employee & Weekly Task Workflows",
+        "items": [
+          "Weekly task dashboard to view, prioritize, and update ongoing/completed work.",
+          "Clear task ownership and deliverable visibility."
+        ]
+      },
+      {
+        "title": "Management & HR Administration",
+        "items": [
+          "Assign tasks, monitor weekly productivity, and measure employee performance.",
+          "Team-level department visibility, role-based access control, and operational reporting."
+        ]
+      }
+    ],
+    "contributions": [
+      "Building employee task workflows and weekly task tracking modules.",
+      "Creating management dashboards and employee performance tracking logic.",
+      "Implementing structured role-based access flows and scalable backend workflows."
+    ],
+    "technologies": ["Role-Based Access", "Workforce Analytics", "React", "Node.js", "Task Lifecycle"],
+    "results": [
+      "Improved employee accountability and clarity around task ownership",
+      "Gave leadership instant visibility into weekly team productivity",
+      "Consolidated scattered HR and task management tools into one ecosystem"
+    ],
+    "highlights": {
+      "Type": "Full Stack Web Application",
+      "Domain": "Human Resource Management / Workforce Productivity",
+      "Industry": "Enterprise SaaS / HR Tech",
+      "Core Focus": "Employee Management, Task Tracking, Productivity Monitoring, Performance Visibility",
+      "Role": "Full Stack Developer"
+    },
+    "screenshots": [],
+    "visualType": "hr",
+    "videoUrl": "https://drive.google.com/file/d/1RopZA8MoNnnmGIRz6yA5siCAUvAuFAfc/view",
+    "liveUrl": "",
+    "githubUrl": "",
+    "teamMembers": ["ehsan-ul-haq"]
+  },
+  {
+    "slug": "lights-canada",
+    "title": "Lights Canada — Full Stack Lighting & Home Decor E-Commerce",
+    "shortTitle": "Lights Canada",
+    "subtitle": "Full Stack E-Commerce Platform for Premium Lighting & Home Decor Products",
+    "category": "E-Commerce & B2B",
+    "badge": "Full Stack E-Commerce · Video Demo",
+    "isConcept": false,
+    "client": "Lights Canada",
+    "summary": "A scalable e-commerce storefront and operations portal for chandeliers, ceiling lights, and home décor featuring PayPal, Braintree, Stripe & Converge payments, real-time order tracking, stock alerts, and Google Analytics.",
+    "overview": [
+      "Lights Canada is a full-stack e-commerce web application built to provide customers with a seamless online shopping experience for premium lighting and decorative home products, including chandeliers, ceiling lights, fans, and electronic décor.",
+      "It pairs a responsive storefront with a powerful admin dashboard managing products, stock alerts, real-time order tracking, customer sessions, multiple payment gateways, and Google Analytics funnel insights."
+    ],
+    "problem": "E-commerce stores with large lighting catalogs struggle to manage four simultaneous payment gateways, proactive stock alerts, real-time order tracking, and customer funnel analytics in one system.",
+    "problemPoints": [
+      "Supporting multiple secure payment gateways (PayPal, Braintree, Stripe, Converge).",
+      "Managing stock alerts, large product catalogs, and real-time order tracking.",
+      "Giving admins visibility into customer carts, sessions, and GA funnel drop-offs."
+    ],
+    "solution": "Engineered a scalable storefront with wishlist/cart management, real-time order tracking, 4-gateway checkout support, proactive admin inventory alerts, session monitoring, and Google Analytics integration.",
+    "featureGroups": [
+      {
+        "title": "Customer Shopping & Multi-Gateway Checkout",
+        "items": [
+          "Browse and search chandeliers, ceiling lights, fans, and decorative lighting.",
+          "Wishlist, cart, secure checkout, and real-time order tracking.",
+          "Multiple payment options: PayPal, Braintree, Stripe, and Converge."
+        ]
+      },
+      {
+        "title": "Admin Inventory, Sessions & Google Analytics",
+        "items": [
+          "Product management, inventory controls, and proactive stock alerts.",
+          "Monitor customer carts, active sessions, order statuses, and gateway configs.",
+          "Google Analytics tracking for traffic sources, funnel drop-offs, and conversion optimization."
+        ]
+      }
+    ],
+    "contributions": [
+      "Building storefront browsing, wishlist, cart, checkout, and real-time order tracking.",
+      "Integrating PayPal, Braintree, Stripe, and Converge payment workflows.",
+      "Creating admin modules for inventory alerts, session monitoring, and Google Analytics."
+    ],
+    "technologies": ["PayPal", "Braintree", "Stripe", "Converge", "Google Analytics", "React", "Node.js"],
+    "results": [
+      "Increased checkout flexibility with four integrated payment gateways",
+      "Improved customer transparency through real-time order tracking",
+      "Enabled proactive stock management and data-driven funnel optimization"
+    ],
+    "highlights": {
+      "Type": "Full Stack Web Application",
+      "Domain": "E-Commerce / Retail Tech",
+      "Industry": "Home Decor & Electronics",
+      "Core Focus": "Online Shopping, Payments, Inventory, Order Management, Analytics",
+      "Role": "Full Stack Developer"
+    },
+    "screenshots": [],
+    "visualType": "ecommerce",
+    "videoUrl": "https://drive.google.com/file/d/1bs2e3uAp_l-gWN2260_hPLIXQkB3N0I-/view",
+    "liveUrl": "",
     "githubUrl": "",
     "teamMembers": ["ehsan-ul-haq"]
   },
   {
     "slug": "ai-routing-latency-engine",
     "title": "AI Routing & Latency Optimisation Engine",
-    "category": "AI Automation",
+    "category": "AI & Chatbots",
     "badge": "Engineering Case Study",
     "isConcept": false,
     "client": "Ehsan Ul Haq Portfolio (imehsan.com)",
@@ -37,6 +892,7 @@
     ],
     "screenshots": [],
     "visualType": "automation",
+    "videoUrl": "",
     "liveUrl": "https://imehsan.com/",
     "githubUrl": "",
     "teamMembers": ["ehsan-ul-haq"]
@@ -44,20 +900,21 @@
   {
     "slug": "b2b-agent-network-admin",
     "title": "B2B Agent Network & Order Intelligence System",
-    "category": "Software & Web",
+    "category": "SaaS & Workflows",
     "badge": "Engineering Case Study",
     "isConcept": false,
     "client": "Ehsan Ul Haq Portfolio (imehsan.com)",
     "summary": "Operations-focused B2B admin platform managing agent onboarding queues, effective-date pricing schedules, asynchronous order intelligence and secure sessions.",
-    "problem": "Live B2B agent networks struggled with manual onboarding reviews, risky immediate price edits and delayed detection of duplicate or credit-risk orders.",
-    "solution": "Engineered structured onboarding approval queues, scheduled pricing updates with effective-date controls, asynchronous order anomaly flagging and hardened session/authentication flows.",
+    "problem": "Live B2B agent networks struggled with manual onboarding reviews, risky immediate edits and delayed detection of duplicate or credit-risk orders.",
+    "solution": "Engineered structured onboarding approval queues, scheduled updates with effective-date controls, asynchronous order anomaly flagging and hardened session/authentication flows.",
     "technologies": ["React", "Next.js", "Node.js", "REST APIs", "Session Security"],
     "results": [
-      "Centralised agent onboarding approvals and scheduled pricing governance",
+      "Centralised agent onboarding approvals and scheduled governance",
       "Automated asynchronous flagging of duplicate and credit-risk B2B orders"
     ],
     "screenshots": [],
     "visualType": "inventory",
+    "videoUrl": "",
     "liveUrl": "https://imehsan.com/",
     "githubUrl": "",
     "teamMembers": ["ehsan-ul-haq"]
@@ -65,7 +922,7 @@
   {
     "slug": "multi-gateway-payment-abuse-defence",
     "title": "Multi-Gateway Payment Deduplication & Abuse Defence",
-    "category": "Software & Web",
+    "category": "E-Commerce & B2B",
     "badge": "Engineering Case Study",
     "isConcept": false,
     "client": "Ehsan Ul Haq Portfolio (imehsan.com)",
@@ -79,6 +936,7 @@
     ],
     "screenshots": [],
     "visualType": "security",
+    "videoUrl": "",
     "liveUrl": "https://imehsan.com/",
     "githubUrl": "",
     "teamMembers": ["ehsan-ul-haq"]
@@ -86,7 +944,7 @@
   {
     "slug": "inventory-operations-platform",
     "title": "Inventory & Operations Platform",
-    "category": "Software & Web",
+    "category": "SaaS & Workflows",
     "badge": "Concept Project",
     "isConcept": true,
     "client": "Illustrative Concept (Non-Client Demo)",
@@ -102,6 +960,7 @@
       "/assets/projects/inventory-operations-platform/cover.jpg"
     ],
     "visualType": "inventory",
+    "videoUrl": "",
     "liveUrl": "",
     "githubUrl": "",
     "teamMembers": []
@@ -109,7 +968,7 @@
   {
     "slug": "lead-workflow-automation",
     "title": "Lead Workflow Automation",
-    "category": "AI Automation",
+    "category": "AI & Chatbots",
     "badge": "Concept Project",
     "isConcept": true,
     "client": "Illustrative Concept (Non-Client Demo)",
@@ -125,6 +984,7 @@
       "/assets/projects/lead-workflow-automation/cover.jpg"
     ],
     "visualType": "automation",
+    "videoUrl": "",
     "liveUrl": "",
     "githubUrl": "",
     "teamMembers": []

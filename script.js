@@ -62,6 +62,8 @@
       }
       document.querySelectorAll('.modal-backdrop:not([hidden])').forEach((modal) => {
         modal.hidden = true;
+        const vidFrame = modal.querySelector('[data-video-modal-frame]');
+        if (vidFrame) vidFrame.setAttribute('src', 'about:blank');
       });
     }
   });
@@ -300,29 +302,6 @@
         }
       });
 
-      // 7. Scroll-linked horizontal Team glide (scroll down -> moves left; scroll up -> reverses right)
-      document.querySelectorAll('[data-team-scroll]').forEach((viewport) => {
-        const track = viewport.querySelector('[data-team-track]');
-        if (!track) return;
-        viewport.style.overflow = 'hidden';
-
-        gsap.fromTo(
-          track,
-          { x: 0 },
-          {
-            x: () => -Math.max(0, track.scrollWidth - viewport.clientWidth),
-            ease: 'none',
-            scrollTrigger: {
-              trigger: viewport.closest('section') || viewport,
-              start: 'top 78%',
-              end: 'bottom 22%',
-              scrub: 0.75,
-              invalidateOnRefresh: true
-            }
-          }
-        );
-      });
-
       // Fail-safe check after layout settles
       window.addEventListener('load', () => {
         ScrollTrigger.refresh();
@@ -339,6 +318,316 @@
   }
 
   initMotionSystem();
+
+  // Team Carousel: auto-moves left every 0.7s + manual Left/Right arrow controls
+  document.querySelectorAll('[data-team-carousel]').forEach((carousel) => {
+    const viewport = carousel.querySelector('[data-team-viewport]');
+    const track = carousel.querySelector('[data-team-track]');
+    const prevBtn = carousel.querySelector('[data-team-prev]');
+    const nextBtn = carousel.querySelector('[data-team-next]');
+    if (!viewport || !track) return;
+
+    const originalCards = Array.from(track.children);
+    const total = originalCards.length;
+    if (total <= 1) return;
+
+    // Clone items once for seamless infinite looping
+    originalCards.forEach((card) => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('a, button').forEach((el) => el.setAttribute('tabindex', '-1'));
+      track.appendChild(clone);
+    });
+
+    let index = 0;
+    let isPaused = false;
+    let timerId = null;
+
+    const getStepWidth = () => {
+      const first = track.children[0];
+      const second = track.children[1];
+      if (first && second) {
+        const diff = second.offsetLeft - first.offsetLeft;
+        if (diff > 0) return diff;
+      }
+      return (first ? first.offsetWidth : 310) + 20;
+    };
+
+    const setPosition = (targetIndex, animate = true) => {
+      const step = getStepWidth();
+      track.style.transition = animate ? 'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+      track.style.transform = `translate3d(${-targetIndex * step}px, 0, 0)`;
+      index = targetIndex;
+    };
+
+    const moveNext = () => {
+      if (index >= total) {
+        setPosition(0, false);
+        void track.offsetWidth;
+      }
+      setPosition(index + 1, true);
+    };
+
+    const movePrev = () => {
+      if (index <= 0) {
+        setPosition(total, false);
+        void track.offsetWidth;
+      }
+      setPosition(index - 1, true);
+    };
+
+    track.addEventListener('transitionend', () => {
+      if (index >= total) {
+        setPosition(0, false);
+      }
+    });
+
+    const restartAutoplay = () => {
+      if (timerId) clearInterval(timerId);
+      if (prefersReducedMotion) return;
+      timerId = setInterval(() => {
+        if (!isPaused && !document.hidden) {
+          moveNext();
+        }
+      }, 700);
+    };
+
+    prevBtn?.addEventListener('click', () => {
+      movePrev();
+      restartAutoplay();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      moveNext();
+      restartAutoplay();
+    });
+
+    carousel.addEventListener('mouseenter', () => {
+      isPaused = true;
+    });
+    carousel.addEventListener('mouseleave', () => {
+      isPaused = false;
+    });
+    carousel.addEventListener('focusin', () => {
+      isPaused = true;
+    });
+    carousel.addEventListener('focusout', () => {
+      isPaused = false;
+    });
+
+    window.addEventListener('resize', () => {
+      setPosition(index % total, false);
+    });
+
+    setPosition(0, false);
+    restartAutoplay();
+  });
+
+  // Video Demo Modal
+  const videoModal = document.getElementById('videoModal');
+  const videoModalTitle = videoModal?.querySelector('[data-video-modal-title]');
+  const videoModalFrame = videoModal?.querySelector('[data-video-modal-frame]');
+  const videoModalDrive = videoModal?.querySelector('[data-video-modal-drive]');
+
+  function closeModalBackdrop(backdrop) {
+    if (!backdrop) return;
+    backdrop.hidden = true;
+    const frame = backdrop.querySelector('[data-video-modal-frame]');
+    if (frame) frame.setAttribute('src', 'about:blank');
+  }
+
+  document.querySelectorAll('[data-open-video]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!videoModal) return;
+      const title = btn.getAttribute('data-video-title') || 'Project Video Demo';
+      const driveUrl = btn.getAttribute('data-video-url') || '#';
+      const embedUrl = btn.getAttribute('data-video-embed') || driveUrl;
+      if (videoModalTitle) videoModalTitle.textContent = title;
+      if (videoModalFrame) videoModalFrame.setAttribute('src', embedUrl);
+      if (videoModalDrive) videoModalDrive.setAttribute('href', driveUrl);
+      videoModal.hidden = false;
+    });
+  });
+
+  // Interactive Free Meeting Scheduler (Calendar + Day + Duration + Time -> CEO WhatsApp)
+  document.querySelectorAll('[data-meeting-scheduler]').forEach((scheduler) => {
+    const waNumber = scheduler.getAttribute('data-wa-number') || '447756393269';
+    const ceoName = scheduler.getAttribute('data-ceo-name') || 'Shahzaib Nisar';
+    const monthLabel = scheduler.querySelector('[data-cal-month]');
+    const grid = scheduler.querySelector('[data-cal-grid]');
+    const prevMonthBtn = scheduler.querySelector('[data-cal-prev]');
+    const nextMonthBtn = scheduler.querySelector('[data-cal-next]');
+    const dayLabel = scheduler.querySelector('[data-selected-day-label]');
+    const durationBtns = Array.from(scheduler.querySelectorAll('[data-duration-btn]'));
+    const slotBtns = Array.from(scheduler.querySelectorAll('[data-slot-btn]'));
+    const bookingForm = scheduler.querySelector('[data-booking-form]');
+    const statusEl = scheduler.querySelector('[data-booking-status]');
+    const confirmBox = scheduler.querySelector('[data-booking-confirm]');
+
+    if (!grid || !monthLabel || !bookingForm) return;
+
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const defaultDate = new Date(today);
+    if (defaultDate.getDay() === 0) defaultDate.setDate(defaultDate.getDate() + 1);
+    else if (defaultDate.getDay() === 6) defaultDate.setDate(defaultDate.getDate() + 2);
+
+    let selectedDate = defaultDate;
+    let viewYear = selectedDate.getFullYear();
+    let viewMonth = selectedDate.getMonth();
+    let selectedDuration =
+      durationBtns.find((b) => b.classList.contains('is-active'))?.getAttribute('data-duration-btn') ||
+      '30 Minutes (Free)';
+    let selectedSlot =
+      slotBtns.find((b) => b.classList.contains('is-active'))?.getAttribute('data-slot-btn') ||
+      '11:00 AM';
+
+    const formatFullDate = (d) =>
+      d.toLocaleDateString('en-GB', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+    const updateSelectedDayBanner = () => {
+      if (dayLabel) {
+        dayLabel.textContent = `Selected Day & Date: ${formatFullDate(selectedDate)}`;
+      }
+    };
+
+    const renderCalendar = () => {
+      const monthStart = new Date(viewYear, viewMonth, 1);
+      monthLabel.textContent = monthStart.toLocaleDateString('en-GB', {
+        month: 'long',
+        year: 'numeric'
+      });
+
+      const isCurrentMonth = viewYear === today.getFullYear() && viewMonth === today.getMonth();
+      if (prevMonthBtn) prevMonthBtn.disabled = isCurrentMonth;
+
+      grid.innerHTML = '';
+      const startWeekday = (monthStart.getDay() + 6) % 7; // Monday = 0
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+      for (let i = 0; i < startWeekday; i += 1) {
+        const emptyCell = document.createElement('button');
+        emptyCell.type = 'button';
+        emptyCell.className = 'cal-day is-empty';
+        emptyCell.disabled = true;
+        emptyCell.tabIndex = -1;
+        grid.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const cellDate = new Date(viewYear, viewMonth, day);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-day';
+        btn.textContent = String(day);
+        btn.setAttribute('aria-label', formatFullDate(cellDate));
+
+        if (cellDate.getTime() === today.getTime()) btn.classList.add('is-today');
+        if (cellDate.getTime() === selectedDate.getTime()) {
+          btn.classList.add('is-selected');
+          btn.setAttribute('aria-pressed', 'true');
+        }
+
+        if (cellDate < today) {
+          btn.disabled = true;
+        } else {
+          btn.addEventListener('click', () => {
+            selectedDate = cellDate;
+            updateSelectedDayBanner();
+            renderCalendar();
+          });
+        }
+        grid.appendChild(btn);
+      }
+    };
+
+    prevMonthBtn?.addEventListener('click', () => {
+      if (viewYear === today.getFullYear() && viewMonth === today.getMonth()) return;
+      viewMonth -= 1;
+      if (viewMonth < 0) {
+        viewMonth = 11;
+        viewYear -= 1;
+      }
+      renderCalendar();
+    });
+
+    nextMonthBtn?.addEventListener('click', () => {
+      viewMonth += 1;
+      if (viewMonth > 11) {
+        viewMonth = 0;
+        viewYear += 1;
+      }
+      renderCalendar();
+    });
+
+    durationBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedDuration = btn.getAttribute('data-duration-btn') || '30 Minutes (Free)';
+        durationBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
+
+    slotBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedSlot = btn.getAttribute('data-slot-btn') || '11:00 AM';
+        slotBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
+
+    bookingForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!bookingForm.reportValidity()) return;
+
+      const formData = new FormData(bookingForm);
+      const clientName = String(formData.get('client_name') || '').trim();
+      const clientContact = String(formData.get('client_contact') || '').trim();
+      const topic = String(formData.get('meeting_topic') || '').trim() || 'Free Consultation / Project Discussion';
+
+      if (!clientName || !clientContact) {
+        if (statusEl) {
+          statusEl.textContent = 'Please enter your name and email or WhatsApp number.';
+          statusEl.className = 'form-status is-error';
+        }
+        return;
+      }
+
+      const fullDateStr = formatFullDate(selectedDate);
+      const waText = [
+        `Hello ${ceoName} (CEO, Eluxo),`,
+        '',
+        'I would like to book a FREE consultation meeting:',
+        `• Day & Date: ${fullDateStr}`,
+        `• Time: ${selectedSlot} (UK GMT/BST)`,
+        `• Duration: ${selectedDuration}`,
+        `• Name: ${clientName}`,
+        `• Contact: ${clientContact}`,
+        `• Topic: ${topic}`
+      ].join('\n');
+
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+      if (statusEl) {
+        statusEl.textContent = 'Opening WhatsApp to send your free meeting booking to CEO Shahzaib Nisar.';
+        statusEl.className = 'form-status is-success';
+      }
+      if (confirmBox) {
+        confirmBox.innerHTML = `
+          <div><strong>Meeting Ready to Confirm via WhatsApp</strong><br>${fullDateStr} at ${selectedSlot} (${selectedDuration})</div>
+          <a class="button button-primary" href="${waUrl}" target="_blank" rel="noopener noreferrer">Send Booking to CEO on WhatsApp ↗</a>
+        `;
+        confirmBox.hidden = false;
+      }
+    });
+
+    updateSelectedDayBanner();
+    renderCalendar();
+  });
 
   // Portfolio category filter
   const filterBtns = document.querySelectorAll('[data-filter-btn]');
@@ -490,11 +779,11 @@
   // Modal close buttons & backdrop clicks
   document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
     backdrop.addEventListener('click', (event) => {
-      if (event.target === backdrop) backdrop.hidden = true;
+      if (event.target === backdrop) closeModalBackdrop(backdrop);
     });
     backdrop.querySelectorAll('[data-modal-close]').forEach((closeBtn) => {
       closeBtn.addEventListener('click', () => {
-        backdrop.hidden = true;
+        closeModalBackdrop(backdrop);
       });
     });
   });
@@ -572,7 +861,7 @@
         } else {
           const subject = encodeURIComponent(`New ${payload.formType} enquiry — ${payload.service || payload.role || 'Eluxo'}`);
           const body = encodeURIComponent(
-            `Name: ${payload.name || ''}\nEmail: ${payload.email || ''}\nCompany: ${payload.company || 'Not provided'}\nService / Role: ${payload.service || payload.role || 'General'}\nPackage: ${payload.package_tier || 'N/A'}\n\nMessage:\n${payload.message || ''}`
+            `Name: ${payload.name || ''}\nEmail: ${payload.email || ''}\nCompany: ${payload.company || 'Not provided'}\nService / Role: ${payload.service || payload.role || 'General'}\nScale: ${payload.budget || 'N/A'}\n\nMessage:\n${payload.message || ''}`
           );
           if (statusEl) {
             statusEl.innerHTML = `${err.message} <a href="mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}" style="text-decoration:underline;color:#4d7c0f;">Send via email app</a> or message us on WhatsApp.`;

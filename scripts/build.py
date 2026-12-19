@@ -205,6 +205,102 @@ def render_footer(site: dict, services: list) -> str:
   </footer>'''
 
 
+def get_drive_preview_url(video_url: str) -> str:
+    if not video_url:
+        return ""
+    match = re.search(r"/file/d/([^/]+)", video_url)
+    if match:
+        return f"https://drive.google.com/file/d/{match.group(1)}/preview"
+    return video_url
+
+
+def render_meeting_scheduler(site: dict, id_prefix: str = "inline") -> str:
+    company = site["company"]
+    wa_number = re.sub(r"\D", "", company.get("whatsappNumber") or "") or "447756393269"
+    return f'''        <div class="scheduler-card" data-meeting-scheduler data-wa-number="{esc(wa_number)}" data-ceo-name="Shahzaib Nisar">
+          <div class="scheduler-grid">
+            <div>
+              <span class="scheduler-label">1. Select Date &amp; Day</span>
+              <div class="calendar-box">
+                <div class="calendar-header">
+                  <button class="cal-nav-btn" type="button" data-cal-prev aria-label="Previous month">←</button>
+                  <span class="calendar-month-label" data-cal-month></span>
+                  <button class="cal-nav-btn" type="button" data-cal-next aria-label="Next month">→</button>
+                </div>
+                <div class="calendar-weekdays" aria-hidden="true">
+                  <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                </div>
+                <div class="calendar-grid" data-cal-grid></div>
+              </div>
+              <div class="booking-selected-day" data-selected-day-label>Select a date on the calendar</div>
+            </div>
+
+            <div>
+              <span class="scheduler-label">2. Meeting Duration (Free)</span>
+              <div class="duration-pills" role="group" aria-label="Meeting duration">
+                <button class="duration-btn is-active" type="button" data-duration-btn="30 Minutes (Free)">30 Min<small>Free Call</small></button>
+                <button class="duration-btn" type="button" data-duration-btn="45 Minutes (Free)">45 Min<small>Free Call</small></button>
+                <button class="duration-btn" type="button" data-duration-btn="1 Hour (Free)">1 Hour<small>Free Call</small></button>
+              </div>
+
+              <span class="scheduler-label">3. Select Time (UK GMT/BST)</span>
+              <div class="timeslot-grid" role="group" aria-label="Available time slots">
+                <button class="slot-btn" type="button" data-slot-btn="09:00 AM">09:00 AM</button>
+                <button class="slot-btn" type="button" data-slot-btn="10:00 AM">10:00 AM</button>
+                <button class="slot-btn is-active" type="button" data-slot-btn="11:00 AM">11:00 AM</button>
+                <button class="slot-btn" type="button" data-slot-btn="12:00 PM">12:00 PM</button>
+                <button class="slot-btn" type="button" data-slot-btn="02:00 PM">02:00 PM</button>
+                <button class="slot-btn" type="button" data-slot-btn="03:00 PM">03:00 PM</button>
+                <button class="slot-btn" type="button" data-slot-btn="04:00 PM">04:00 PM</button>
+                <button class="slot-btn" type="button" data-slot-btn="05:00 PM">05:00 PM</button>
+              </div>
+            </div>
+          </div>
+
+          <form class="scheduler-fields" data-booking-form novalidate>
+            <div class="form-row">
+              <label for="{esc(id_prefix)}BookName">Your name
+                <input id="{esc(id_prefix)}BookName" name="client_name" required placeholder="Full name" autocomplete="name" />
+              </label>
+              <label for="{esc(id_prefix)}BookContact">Email or WhatsApp number
+                <input id="{esc(id_prefix)}BookContact" name="client_contact" required placeholder="you@company.com or +44..." />
+              </label>
+            </div>
+            <label for="{esc(id_prefix)}BookTopic">What would you like to discuss? <span class="optional">(optional)</span>
+              <input id="{esc(id_prefix)}BookTopic" name="meeting_topic" placeholder="e.g. AI Chatbot, Custom Web App, Automation workflow" />
+            </label>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <button class="button button-primary" type="submit">Book Free Meeting via CEO WhatsApp ↗</button>
+              <span style="font-size:12px;color:var(--muted);">Sends directly to CEO {esc(company["phone"])}</span>
+            </div>
+            <div class="form-status" role="status" aria-live="polite" data-booking-status></div>
+            <div class="booking-confirm-box" data-booking-confirm hidden></div>
+          </form>
+        </div>'''
+
+
+def render_booking_section(site: dict) -> str:
+    company = site["company"]
+    return f'''    <section class="section booking-section" id="booking">
+      <div class="section-wrap booking-layout">
+        <div data-animate="fade-up">
+          <div class="eyebrow">FREE STRATEGY &amp; DISCOVERY CALL</div>
+          <h2>Book a free<br><span>30–60 min meeting.</span></h2>
+          <p style="font-size:15px;line-height:1.8;color:var(--ink-2);margin-top:16px;">Pick your preferred date and day on the calendar, choose a 30-minute to 1-hour free slot, and send your booking request straight to our CEO Shahzaib Nisar on WhatsApp.</p>
+          <ul class="booking-perks">
+            <li>100% free 30-minute, 45-minute, or 1-hour consultation</li>
+            <li>Select your exact day, calendar date and preferred UK time slot</li>
+            <li>Instant WhatsApp confirmation directly with CEO ({esc(company["phone"])})</li>
+            <li>Walk through live demos, AI chatbots, agents or custom software architecture</li>
+          </ul>
+        </div>
+        <div data-animate="fade-up">
+{render_meeting_scheduler(site, id_prefix="inline")}
+        </div>
+      </div>
+    </section>'''
+
+
 def render_overlays(site: dict) -> str:
     company = site["company"]
     return f'''  <div class="floating-dock" aria-label="Quick actions">
@@ -262,16 +358,28 @@ def render_overlays(site: dict) -> str:
   </div>
 
   <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" hidden>
-    <div class="modal-card">
+    <div class="modal-card booking-modal-card">
       <div class="modal-head">
-        <h2 id="bookingModalTitle">Book a free consultation</h2>
+        <h2 id="bookingModalTitle">Book a free 30–60 min meeting</h2>
         <button class="modal-close" type="button" aria-label="Close booking dialog" data-modal-close>×</button>
       </div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.7;">Schedule a 30-minute discovery discussion with our team during UK business hours ({esc(company["businessHours"])}) using any of the direct options below.</p>
-      <div style="display:grid;gap:10px;margin-top:18px;">
-        <a class="button button-primary" href="{esc(company["whatsappHref"])}" target="_blank" rel="noopener noreferrer">Message on WhatsApp ({esc(company["phone"])}) ↗</a>
-        <a class="button button-dark" href="/quote/">Complete the project quote wizard <span>→</span></a>
-        <a class="button button-outline" href="mailto:{esc(company["email"])}?subject=Free%20Consultation%20Request">Email {esc(company["email"])}</a>
+      <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;">Select a date, day, duration (30 min to 1 hour free) and time slot below to send your booking directly to CEO Shahzaib Nisar on WhatsApp.</p>
+{render_meeting_scheduler(site, id_prefix="modal")}
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" hidden>
+    <div class="modal-card video-modal-card">
+      <div class="modal-head">
+        <h2 id="videoModalTitle" data-video-modal-title>Project Video Demo</h2>
+        <button class="modal-close" type="button" aria-label="Close video player" data-modal-close>×</button>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe data-video-modal-frame src="about:blank" title="Project video preview" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap;">
+        <span style="font-size:12px;color:var(--muted);">If preview does not load in your browser, open the video directly in Google Drive.</span>
+        <a class="button button-primary" data-video-modal-drive href="#" target="_blank" rel="noopener noreferrer">Open in Google Drive ↗</a>
       </div>
     </div>
   </div>'''
@@ -362,10 +470,73 @@ def render_project_visual(project: dict) -> str:
     if screenshots:
         return f'<img src="{esc(screenshots[0])}" alt="{esc(project["title"])} screenshot" loading="lazy" />'
     vtype = project.get("visualType")
+    if vtype == "midora":
+        return '''<div class="work-visual midora-visual" aria-hidden="true">
+              <div class="flow-node node-one">OpenAI · Claude · Gemini · DeepSeek</div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-two">Midora Auto Model Router <span>✳</span></div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-three">Text · Image · Video &amp; Group AI <span>✓</span></div>
+            </div>'''
+    if vtype == "workbot":
+        return '''<div class="work-visual automation-visual" aria-hidden="true">
+              <div class="flow-node node-one">Enterprise Docs &amp; Cloud Drives</div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-two">Workbot Multi-Agent Engine <span>🤖</span></div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-three">Departmental AI Widgets <span>✓</span></div>
+            </div>'''
+    if vtype == "connect":
+        return '''<div class="work-visual connect-visual" aria-hidden="true">
+              <div class="flow-node node-one">Channels · Threads · Presence</div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-two">Connect Live Video &amp; Chat <span>🎥</span></div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-three">Files · Recordings · Bookings <span>✓</span></div>
+            </div>'''
+    if vtype == "scheduling":
+        return '''<div class="work-visual scheduling-visual" aria-hidden="true">
+              <div class="flow-node node-one">Multi-Calendar &amp; Timezones</div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-two">AI Booking &amp; Availability <span>📅</span></div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-three">Meet · Zoom · 8x8 · Connect <span>✓</span></div>
+            </div>'''
+    if vtype == "ecommerce":
+        return '''<div class="work-visual ecommerce-visual">
+              <div class="mock-window" aria-hidden="true">
+                <div class="mock-bar"><i></i><i></i><i></i><span>Storefront &amp; Multi-Gateway Checkout</span></div>
+                <div class="mock-body">
+                  <div class="mock-sidebar"></div>
+                  <div class="mock-content">
+                    <div class="mock-title"></div>
+                    <div class="mock-stats"><i></i><i></i><i></i></div>
+                    <div class="mock-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                    <div class="mock-table"><i></i><i></i><i></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>'''
+    if vtype == "creative":
+        return '''<div class="work-visual creative-visual" aria-hidden="true">
+              <div class="flow-node node-one">Upload Photo or Blank Canvas</div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-two">LEGO Mosaic Studio &amp; Brushes <span>🎨</span></div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-three">Editable Block Artwork <span>✓</span></div>
+            </div>'''
+    if vtype == "hr":
+        return '''<div class="work-visual hr-visual" aria-hidden="true">
+              <div class="flow-node node-one">Employee Weekly Deliverables</div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-two">Black Acre HR &amp; Task Engine <span>📊</span></div>
+              <div class="flow-line"></div>
+              <div class="flow-node node-three">Performance &amp; Role Control <span>✓</span></div>
+            </div>'''
     if vtype == "inventory":
         return '''<div class="work-visual inventory-visual">
               <div class="mock-window" aria-hidden="true">
-                <div class="mock-bar"><i></i><i></i><i></i><span>Operations &amp; Admin</span></div>
+                <div class="mock-bar"><i></i><i></i><i></i><span>Operations &amp; Bulk Ordering</span></div>
                 <div class="mock-body">
                   <div class="mock-sidebar"></div>
                   <div class="mock-content">
@@ -379,11 +550,11 @@ def render_project_visual(project: dict) -> str:
             </div>'''
     if vtype == "chatbot":
         return '''<div class="work-visual automation-visual" aria-hidden="true">
-              <div class="flow-node node-one">Docs &amp; Drive RAG</div>
+              <div class="flow-node node-one">Docs, Google Drive &amp; OneDrive</div>
               <div class="flow-line"></div>
               <div class="flow-node node-two">Ask Me Bot AI <span>💬</span></div>
               <div class="flow-line"></div>
-              <div class="flow-node node-three">Web Widget Live <span>✓</span></div>
+              <div class="flow-node node-three">Embeddable Web Widget <span>✓</span></div>
             </div>'''
     if vtype == "security":
         return '''<div class="work-visual inventory-visual" aria-hidden="true">
@@ -457,16 +628,34 @@ def render_team_card(member: dict) -> str:
         </article>'''
 
 
+def render_team_carousel(team: list) -> str:
+    team_cards = "\n".join(render_team_card(m) for m in team)
+    return f'''      <div class="team-carousel" data-team-carousel>
+        <div class="team-carousel-controls">
+          <span class="team-carousel-status">Auto-sliding every 0.7s · Use arrows to browse anytime</span>
+          <div class="team-carousel-buttons">
+            <button class="carousel-btn" type="button" data-team-prev aria-label="Previous team member">←</button>
+            <button class="carousel-btn" type="button" data-team-next aria-label="Next team member">→</button>
+          </div>
+        </div>
+        <div class="team-carousel-viewport" data-team-viewport>
+          <div class="team-carousel-track" data-team-track>
+{team_cards}
+          </div>
+        </div>
+      </div>'''
+
+
 def render_consultation_strip(site: dict) -> str:
     company = site["company"]
     return f'''    <section class="consultation-strip">
       <div class="section-wrap consultation-inner">
         <div>
           <h3>Ready to talk through your project?</h3>
-          <p>Book a free 30-minute consultation or message us directly on WhatsApp.</p>
+          <p>Book a free 30–60 minute consultation on our calendar or message CEO directly on WhatsApp.</p>
         </div>
         <div class="consultation-actions">
-          <a class="button button-dark" href="/quote/" data-open-booking data-booking-url="{esc(company["bookingUrl"])}" data-booking-configured="{"true" if company.get("bookingConfigured") else "false"}">Book a free consultation <span>↗</span></a>
+          <a class="button button-dark" href="/contact/#booking" data-open-booking data-booking-url="{esc(company["bookingUrl"])}" data-booking-configured="{"true" if company.get("bookingConfigured") else "false"}">Book a free meeting <span>↗</span></a>
           <a class="button button-outline" href="{esc(company["whatsappHref"])}" target="_blank" rel="noopener noreferrer">WhatsApp {esc(company["phone"])}</a>
         </div>
       </div>
@@ -528,22 +717,36 @@ def render_home_body(site: dict, services: list, team: list, projects: list) -> 
         for m in site["milestones"]
     )
 
-    concept_cards = "\n          ".join(
-        f'''<a class="work-card{" work-large" if idx == 0 else ""}" href="/portfolio/{esc(p["slug"])}/" data-stagger-item>
-            {render_project_visual(p)}
+    featured_projects = []
+    for idx, p in enumerate(projects[:6]):
+        video_url = p.get("videoUrl", "")
+        preview_url = get_drive_preview_url(video_url)
+        video_btn = (
+            f'<button class="video-demo-btn" type="button" data-open-video data-video-url="{esc(video_url)}" data-video-embed="{esc(preview_url)}" data-video-title="{esc(p["title"])}">▶ Watch Demo</button>'
+            if video_url
+            else ""
+        )
+        featured_projects.append(
+            f'''<article class="work-card" data-stagger-item>
+            <a class="work-thumb-link" href="/portfolio/{esc(p["slug"])}/" aria-label="View {esc(p["title"])}">
+              {render_project_visual(p)}
+            </a>
             <div class="work-meta">
               <div>
-                <span class="tag">{esc(p.get("badge", "Concept Project"))}</span>
-                <h3>{esc(p["title"])}</h3>
+                <span class="tag">{esc(p.get("badge", "Project"))}</span>
+                <h3><a href="/portfolio/{esc(p["slug"])}/">{esc(p["title"])}</a></h3>
                 <p>{esc(p["summary"])}</p>
               </div>
-              <span class="work-arrow" aria-hidden="true">↗</span>
+              <div class="work-actions">
+                {video_btn}
+                <a class="work-detail-link" href="/portfolio/{esc(p["slug"])}/">Case Study &amp; Details <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-          </a>'''
-        for idx, p in enumerate(projects[:2])
-    )
+          </article>'''
+        )
+    concept_cards = "\n          ".join(featured_projects)
 
-    team_cards = "\n".join(render_team_card(m) for m in team)
+    team_carousel_html = render_team_carousel(team)
 
     process_cards = "\n          ".join(
         f'<div class="timeline-step-home" data-stagger-item><span>{esc(step["number"])}</span><h3>{esc(step["title"])}</h3><p>{esc(step["summary"])}</p></div>'
@@ -618,7 +821,7 @@ def render_home_body(site: dict, services: list, team: list, projects: list) -> 
           <div class="eyebrow">WHAT WE DO</div>
           <h2>Technology with<br><span>purpose.</span></h2>
         </div>
-        <p>From focused websites and chatbots starting from £500 to custom AI integrations and full-funnel marketing, we engineer systems that solve real bottlenecks.</p>
+        <p>From focused websites and intelligent AI chatbots to custom multi-model integrations and full-funnel marketing, we engineer systems that solve real bottlenecks.</p>
       </div>
       <div class="service-grid" data-stagger>
         <article class="service-card service-feature" data-stagger-item>
@@ -626,10 +829,10 @@ def render_home_body(site: dict, services: list, team: list, projects: list) -> 
           <h3>Custom software<br>&amp; web development</h3>
           <p>Fast, responsive websites and cross-platform mobile apps engineered with clean modern stacks.</p>
           <ul>
-            <li><a href="/services/web-development/">Web Development (From £700)</a></li>
-            <li><a href="/services/app-development/">App Development (From £2,500)</a></li>
-            <li><a href="/services/ai-integration/">Custom APIs &amp; AI Integration (From £800)</a></li>
-            <li><a href="/pricing/">Transparent GBP packages</a></li>
+            <li><a href="/services/web-development/">Custom Web Development</a></li>
+            <li><a href="/services/app-development/">Cross-Platform App Development</a></li>
+            <li><a href="/services/ai-integration/">Custom APIs &amp; AI Integration</a></li>
+            <li><a href="/quote/">Tailored project scoping</a></li>
           </ul>
           <a href="/services/web-development/" class="card-link">Explore web &amp; app builds <span aria-hidden="true">↗</span></a>
         </article>
@@ -639,8 +842,8 @@ def render_home_body(site: dict, services: list, team: list, projects: list) -> 
           <p>Eliminate repetitive admin and connect your CRM, inbox and customer support channels.</p>
           <ul>
             <li><a href="/services/ai-integration/">AI Integration &amp; RAG workflows</a></li>
-            <li><a href="/services/ai-automation/">AI Automation (From £600 setup)</a></li>
-            <li><a href="/services/chatbot-development/">Chatbot Development (From £500 setup)</a></li>
+            <li><a href="/services/ai-automation/">End-to-End AI Automation</a></li>
+            <li><a href="/services/chatbot-development/">24/7 AI Chatbot Development</a></li>
             <li><a href="/process/">Structured 4-stage delivery</a></li>
           </ul>
           <a href="/services/ai-automation/" class="card-link">Explore AI automation <span aria-hidden="true">↗</span></a>
@@ -650,9 +853,9 @@ def render_home_body(site: dict, services: list, team: list, projects: list) -> 
           <h3>Search, social<br>&amp; digital growth</h3>
           <p>Bring qualified UK, US and international traffic together with measurable conversion reporting.</p>
           <ul>
-            <li><a href="/services/seo/">SEO (From £400/mo)</a></li>
-            <li><a href="/services/social-media-management/">Social Media Management (From £350/mo)</a></li>
-            <li><a href="/services/digital-marketing/">Digital Marketing (From £500/mo)</a></li>
+            <li><a href="/services/seo/">Technical &amp; On-Page SEO</a></li>
+            <li><a href="/services/social-media-management/">Social Media Management</a></li>
+            <li><a href="/services/digital-marketing/">Paid Ads &amp; Digital Marketing</a></li>
             <li><a href="/quote/">Request a growth roadmap</a></li>
           </ul>
           <a href="/services/digital-marketing/" class="card-link">Explore growth services <span aria-hidden="true">↗</span></a>
@@ -660,7 +863,7 @@ def render_home_body(site: dict, services: list, team: list, projects: list) -> 
       </div>
       <div class="services-home-footer">
         <a class="text-link" href="/services/">See all 8 specialist services <span aria-hidden="true">→</span></a>
-        <a class="text-link" href="/pricing/">Compare Starter, Growth &amp; Custom packages <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="/contact/#booking">Book a free 30–60 min consultation <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -668,15 +871,15 @@ def render_home_body(site: dict, services: list, team: list, projects: list) -> 
       <div class="section-wrap section work-section">
         <div class="section-heading light-heading" data-animate="fade-up">
           <div>
-            <div class="eyebrow">SELECTED WORK &amp; CONCEPTS</div>
+            <div class="eyebrow">SELECTED WORK, AI PLATFORMS &amp; BOTS</div>
             <h2>Built for real<br><span>workflows.</span></h2>
           </div>
-          <p>Explore specialist AI chatbot, routing and B2B engineering work from our team alongside clearly marked Concept Projects.</p>
+          <p>Explore our AI platforms, autonomous chatbots, B2B food ordering systems, real-time collaboration apps and video walkthrough demos.</p>
         </div>
         <div class="work-grid" data-stagger>
           {concept_cards}
         </div>
-        <p class="demo-disclaimer">View all 6 engineering projects &amp; concept blueprints — <a href="/portfolio/" style="color:var(--lime);text-decoration:underline;">Open full portfolio →</a></p>
+        <p class="demo-disclaimer">View all {len(projects)} AI platforms, bots, full-stack systems &amp; case studies — <a href="/portfolio/" style="color:var(--lime);text-decoration:underline;">Open full portfolio →</a></p>
       </div>
     </section>
 
@@ -688,12 +891,7 @@ def render_home_body(site: dict, services: list, team: list, projects: list) -> 
         </div>
         <p>Meet the leadership, software engineering, digital marketing and business development team behind Eluxo and {esc(company["legalName"])}.</p>
       </div>
-      <div class="team-scroll-viewport" data-team-scroll>
-        <div class="team-scroll-track" data-team-track>
-{team_cards}
-        </div>
-      </div>
-      <div class="team-scroll-hint" aria-hidden="true">↔ Scroll down to glide left across our specialists · scroll up to reverse</div>
+{team_carousel_html}
       <p style="margin-top:20px;margin-bottom:0;"><a class="text-link" href="/team/">View full team profiles &amp; Founder's message <span aria-hidden="true">→</span></a></p>
     </section>
 
@@ -756,7 +954,7 @@ def render_home_body(site: dict, services: list, team: list, projects: list) -> 
       </div>
     </section>
 
-{render_consultation_strip(site)}
+{render_booking_section(site)}
 {render_contact_form_section(site, services, dark=True)}'''
 
 
@@ -773,7 +971,6 @@ def render_services_overview(site: dict, services: list) -> str:
             f'''        <article class="service-overview-card" data-stagger-item>
           <div class="service-overview-head">
             <span class="badge-pill badge-lime">{esc(s["number"])} · {esc(s["category"])}</span>
-            <span class="service-price-tag">{esc(s["pricing"])}</span>
           </div>
           <h3>{esc(s["name"])}</h3>
           <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:0;">{esc(s["shortDesc"])}</p>
@@ -809,18 +1006,18 @@ def render_services_overview(site: dict, services: list) -> str:
           <p class="page-hero-lead">Built by operators who scaled cross-border brands across Amazon UK, Amazon USA and Etsy USA—combining AI engineering, custom software and measurable growth under {esc(site["company"]["legalName"])}.</p>
           <div class="page-hero-actions">
             <a class="button button-primary" href="/quote/">Get a custom quote ↗</a>
-            <a class="button button-outline" href="/pricing/">View GBP pricing packages</a>
+            <a class="button button-outline" href="/contact/#booking" data-open-booking>Book a free meeting</a>
           </div>
         </div>
         <div class="hero-summary-card" data-animate="scale-in">
           <div class="visual-frame" style="margin-bottom:18px;">
             <img src="/assets/visuals/services-engineering.jpg" alt="Eluxo AI, software engineering and digital growth architecture" />
           </div>
-          <h3 style="margin:0 0 14px;font-size:18px;">Commercial overview</h3>
+          <h3 style="margin:0 0 14px;font-size:18px;">Delivery overview</h3>
           <ul class="summary-meta-list">
-            <li><span>Starter projects</span><strong>From £600</strong></li>
-            <li><span>Growth retainers</span><strong>From £1,500/mo</strong></li>
-            <li><span>Custom builds</span><strong>Tailored GBP scope</strong></li>
+            <li><span>Engagement model</span><strong>Custom scoped per project</strong></li>
+            <li><span>Discovery call</span><strong>Free 30–60 min consultation</strong></li>
+            <li><span>Markets served</span><strong>UK, USA &amp; Worldwide</strong></li>
             <li><span>Operating company</span><strong>Shazram Limited (UK)</strong></li>
           </ul>
         </div>
@@ -862,21 +1059,21 @@ def render_service_detail(site: dict, service: dict, services: list, projects: l
           <div class="project-thumb">{render_project_visual(p)}</div>
           <div class="project-body">
             <div class="project-badges">
-              <span class="badge-pill badge-concept-light">{esc(p.get("badge", "Concept Project"))}</span>
+              <span class="badge-pill badge-concept-light">{esc(p.get("badge", "Project"))}</span>
               <span class="badge-pill badge-lime">{esc(p["category"])}</span>
             </div>
             <h3>{esc(p["title"])}</h3>
             <p>{esc(p["summary"])}</p>
             <div class="project-footer">
-              <a class="text-link" href="/portfolio/{esc(p["slug"])}/">View concept blueprint <span>→</span></a>
+              <a class="text-link" href="/portfolio/{esc(p["slug"])}/">View details <span>→</span></a>
             </div>
           </div>
         </article>'''
-        for p in projects
+        for p in projects[:4]
     )
 
     other_services = "\n            ".join(
-        f'<li><a class="text-link" href="/services/{esc(s["slug"])}/">{esc(s["name"])} <small style="color:var(--muted);font-weight:500;">({esc(s["pricing"])})</small> <span>→</span></a></li>'
+        f'<li><a class="text-link" href="/services/{esc(s["slug"])}/">{esc(s["name"])} <span>→</span></a></li>'
         for s in services
         if s["slug"] != service["slug"]
     )
@@ -893,10 +1090,10 @@ def render_service_detail(site: dict, service: dict, services: list, projects: l
           </div>
         </div>
         <div class="hero-summary-card" data-animate="scale-in">
-          <span class="badge-pill badge-concept" style="margin-bottom:14px;">GBP Pricing &amp; Stack</span>
+          <span class="badge-pill badge-concept" style="margin-bottom:14px;">Delivery &amp; Stack</span>
           <ul class="summary-meta-list">
-            <li><span>Guide price</span><strong>{esc(service["pricing"])}</strong></li>
-            <li><span>Pricing model</span><strong>{esc(service["pricingNote"])}</strong></li>
+            <li><span>Category</span><strong>{esc(service["category"])}</strong></li>
+            <li><span>Engagement</span><strong>Tailored written scope</strong></li>
             <li><span>Primary tools</span><strong>{esc(", ".join(service["tools"][:3]))}</strong></li>
             <li><span>UK provider</span><strong>{esc(company["legalName"])}</strong></li>
           </ul>
@@ -948,12 +1145,12 @@ def render_service_detail(site: dict, service: dict, services: list, projects: l
           </div>
 
           <div class="profile-card" data-animate="fade-up">
-            <div class="eyebrow" style="margin-bottom:10px;">INVESTMENT</div>
-            <h3>{esc(service["pricing"])}</h3>
-            <p style="font-size:14px;color:var(--muted);">{esc(service["pricingNote"])}. Every project begins with a written GBP scope before work commences.</p>
+            <div class="eyebrow" style="margin-bottom:10px;">NEXT STEP</div>
+            <h3>Scoped to your workflow</h3>
+            <p style="font-size:14px;color:var(--muted);">Every engagement begins with a free 30–60 minute consultation and a clear written project scope before work commences.</p>
             <div style="display:grid;gap:10px;margin-top:16px;">
               <a class="button button-primary" href="/quote/">Scope this service ↗</a>
-              <a class="button button-outline" href="/pricing/">Compare all packages</a>
+              <a class="button button-outline" href="/contact/#booking" data-open-booking>Book a free meeting</a>
             </div>
           </div>
 
@@ -1044,7 +1241,7 @@ def render_team_index(site: dict, team: list) -> str:
       </div>
     </section>'''
 
-    team_cards = "\n".join(render_team_card(m) for m in team)
+    team_carousel_html = render_team_carousel(team)
     return f'''    <section class="page-hero">
       <div class="section-wrap">
         <div data-animate="fade-up">
@@ -1065,12 +1262,7 @@ def render_team_index(site: dict, team: list) -> str:
         </div>
         <p>Select any team member card to view their dedicated profile page, core skills and verified links.</p>
       </div>
-      <div class="team-scroll-viewport" data-team-scroll>
-        <div class="team-scroll-track" data-team-track>
-{team_cards}
-        </div>
-      </div>
-      <div class="team-scroll-hint" aria-hidden="true">↔ Scroll down to glide left across our specialists · scroll up to reverse</div>
+{team_carousel_html}
     </section>
 
 {render_consultation_strip(site)}'''
@@ -1162,7 +1354,7 @@ def render_team_profile(site: dict, member: dict, projects: list) -> str:
     member_projects = [p for p in projects if member["slug"] in (p.get("teamMembers") or [])]
     if member_projects:
         proj_links = "\n          ".join(
-            f'<li><a class="text-link" href="/portfolio/{esc(p["slug"])}/">{esc(p["title"])} ({esc(p["category"])}) <span>→</span></a></li>'
+            f'<li><a class="text-link" href="/portfolio/{esc(p["slug"])}/">{esc(p["title"])} ({esc(p["category"])}) <span>→</span></a>{" · <a href=\"" + esc(p["videoUrl"]) + "\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"font-size:12px;font-weight:700;color:var(--lime-text);text-decoration:underline;\">▶ Video Demo ↗</a>" if p.get("videoUrl") else ""}</li>'
             for p in member_projects
         )
         main_blocks.append(
@@ -1245,36 +1437,45 @@ def render_portfolio_index(site: dict, projects: list) -> str:
             f'<button class="filter-btn" type="button" data-filter-btn="{esc(cat)}" aria-pressed="false">{esc(cat)}</button>'
         )
 
-    cards_html = "\n".join(
-        f'''        <article class="project-card" data-project-card data-category="{esc(p["category"])}" data-stagger-item>
+    cards_list = []
+    for p in projects:
+        video_url = p.get("videoUrl", "")
+        preview_url = get_drive_preview_url(video_url)
+        video_btn = (
+            f'<button class="video-demo-btn" type="button" data-open-video data-video-url="{esc(video_url)}" data-video-embed="{esc(preview_url)}" data-video-title="{esc(p["title"])}">▶ Watch Demo</button>'
+            if video_url
+            else f'<span style="font-size:12px;color:var(--muted);">{esc(p["client"])}</span>'
+        )
+        cards_list.append(
+            f'''        <article class="project-card" data-project-card data-category="{esc(p["category"])}" data-stagger-item>
           <a class="project-thumb" href="/portfolio/{esc(p["slug"])}/" aria-label="View {esc(p["title"])}">
             {render_project_visual(p)}
           </a>
           <div class="project-body">
             <div class="project-badges">
-              {f'<span class="badge-pill badge-concept-light">{esc(p.get("badge", "Concept Project"))}</span>' if p.get("isConcept") else ""}
+              <span class="badge-pill {"badge-concept-light" if p.get("isConcept") else "badge-dark"}">{esc(p.get("badge", "Project"))}</span>
               <span class="badge-pill badge-lime">{esc(p["category"])}</span>
             </div>
             <h3><a href="/portfolio/{esc(p["slug"])}/">{esc(p["title"])}</a></h3>
             <p>{esc(p["summary"])}</p>
             <div class="project-tech">
-              {"".join(f'<span>{esc(t)}</span>' for t in p["technologies"])}
+              {"".join(f'<span>{esc(t)}</span>' for t in p["technologies"][:5])}
             </div>
             <div class="project-footer">
-              <span style="font-size:12px;color:var(--muted);">{esc(p["client"])}</span>
-              <a class="text-link" href="/portfolio/{esc(p["slug"])}/">View details <span>→</span></a>
+              {video_btn}
+              <a class="text-link" href="/portfolio/{esc(p["slug"])}/">View case study <span>→</span></a>
             </div>
           </div>
         </article>'''
-        for p in projects
-    )
+        )
+    cards_html = "\n".join(cards_list)
 
     return f'''    <section class="page-hero">
       <div class="section-wrap">
         <div data-animate="fade-up">
-          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PORTFOLIO &amp; ARCHITECTURE</div>
-          <h1>Concept blueprints &amp;<br><span>system design.</span></h1>
-          <p class="page-hero-lead">Explore our illustrative Concept Projects demonstrating how Eluxo engineers operations dashboards and AI automation pipelines. Verified client case studies are published only with explicit client permission.</p>
+          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PORTFOLIO, AI BOTS &amp; SYSTEMS</div>
+          <h1>AI platforms, bots &amp;<br><span>full-stack builds.</span></h1>
+          <p class="page-hero-lead">Explore our live AI assistants, multi-model platforms, B2B food distribution apps, real-time collaboration tools and e-commerce builds—complete with video walkthroughs and engineering case studies.</p>
         </div>
       </div>
     </section>
@@ -1287,9 +1488,9 @@ def render_portfolio_index(site: dict, projects: list) -> str:
 {cards_html}
       </div>
       <div class="profile-card" style="margin-top:36px;background:var(--paper);" data-animate="fade-up">
-        <h3 style="margin-bottom:8px;">Want to see live system walkthroughs?</h3>
-        <p style="margin-bottom:16px;color:var(--muted);">Because the items above are clearly marked Concept Projects, we are happy to walk you through our architecture, technical stack and e-commerce automation approach on a private discovery call.</p>
-        <a class="button button-primary" href="/quote/">Request a walkthrough &amp; quote ↗</a>
+        <h3 style="margin-bottom:8px;">Want a live walkthrough of any system?</h3>
+        <p style="margin-bottom:16px;color:var(--muted);">Book a free 30–60 minute consultation on our calendar and our team will walk you through how these AI platforms, bots and software architectures can be tailored to your business.</p>
+        <a class="button button-primary" href="/contact/#booking" data-open-booking>Book a free meeting ↗</a>
       </div>
     </section>
 
@@ -1303,16 +1504,41 @@ def render_project_detail(site: dict, project: dict, team: list) -> str:
     tech_pills = "\n            ".join(f'<span class="tool-pill">{esc(t)}</span>' for t in project["technologies"])
     results_li = "\n            ".join(f'<li>{esc(r)}</li>' for r in project["results"])
 
+    video_url = project.get("videoUrl", "")
+    preview_url = get_drive_preview_url(video_url)
+
     actions = []
+    if video_url:
+        actions.append(
+            f'<a class="button button-primary" href="{esc(video_url)}" target="_blank" rel="noopener noreferrer">▶ Watch Video Demo ↗</a>'
+        )
+        actions.append(
+            '<a class="button button-outline-light" href="#project-video">Embedded Preview ↓</a>'
+        )
     if project.get("liveUrl"):
         actions.append(
-            f'<a class="button button-primary" href="{esc(project["liveUrl"])}" target="_blank" rel="noopener noreferrer">View Live Project ↗</a>'
+            f'<a class="button button-outline-light" href="{esc(project["liveUrl"])}" target="_blank" rel="noopener noreferrer">View Portfolio Link ↗</a>'
         )
     if project.get("githubUrl"):
         actions.append(
             f'<a class="button button-outline-light" href="{esc(project["githubUrl"])}" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>'
         )
-    actions.append('<a class="button button-primary" href="/quote/">Build something similar ↗</a>')
+    actions.append('<a class="button button-outline-light" href="/contact/#booking" data-open-booking>Book Free Meeting</a>')
+
+    video_section = ""
+    if video_url:
+        video_section = f'''        <div class="video-embed-card" id="project-video" data-animate="scale-in">
+          <div class="video-embed-head">
+            <div>
+              <span class="tag">VIDEO WALKTHROUGH</span>
+              <h2>{esc(project.get("shortTitle") or project["title"])} Demo Video</h2>
+            </div>
+            <a class="button button-primary" href="{esc(video_url)}" target="_blank" rel="noopener noreferrer">Open in Google Drive ↗</a>
+          </div>
+          <div class="video-frame-wrap">
+            <iframe src="{esc(preview_url)}" title="{esc(project["title"])} video walkthrough" allow="autoplay; fullscreen" loading="lazy" allowfullscreen></iframe>
+          </div>
+        </div>'''
 
     screenshots_section = ""
     if project.get("screenshots"):
@@ -1327,9 +1553,107 @@ def render_project_detail(site: dict, project: dict, team: list) -> str:
             {imgs}
           </div>
         </div>'''
-    else:
+    elif not video_url:
         screenshots_section = f'''        <div class="profile-card" style="padding:0;overflow:hidden;" data-animate="scale-in">
           <div style="height:300px;">{render_project_visual(project)}</div>
+        </div>'''
+
+    overview_block = ""
+    if project.get("overview"):
+        paras = "\n            ".join(f"<p>{esc(p)}</p>" for p in project["overview"])
+        overview_block = f'''          <div class="profile-card" data-animate="fade-up">
+            <div class="eyebrow" style="margin-bottom:10px;">OVERVIEW</div>
+            <h2>About {esc(project.get("shortTitle") or project["title"])}</h2>
+            {paras}
+          </div>'''
+
+    problem_points_html = ""
+    if project.get("problemPoints"):
+        pts = "\n              ".join(f"<li>{esc(pt)}</li>" for pt in project["problemPoints"])
+        problem_points_html = f'<ul class="check-list" style="margin-top:14px;">{pts}</ul>'
+
+    case_studies_block = ""
+    if project.get("caseStudies"):
+        cs_cards = []
+        for cs in project["caseStudies"]:
+            p_pts = "".join(f"<li>{esc(x)}</li>" for x in cs.get("problemPoints", []))
+            s_pts = "".join(f"<li>{esc(x)}</li>" for x in cs.get("solutionPoints", []))
+            i_pts = "".join(f"<li>{esc(x)}</li>" for x in cs.get("impact", []))
+            cs_cards.append(
+                f'''<article class="case-study-card">
+                <div class="case-study-head">
+                  <span class="badge-pill badge-lime">{esc(cs["number"])}</span>
+                </div>
+                <h3>{esc(cs["title"])}</h3>
+                <p class="case-study-sub">{esc(cs["subtitle"])}</p>
+                <div class="case-study-cols">
+                  <div class="case-study-col">
+                    <h4>Problem</h4>
+                    <p>{esc(cs["problem"])}</p>
+                    <ul>{p_pts}</ul>
+                  </div>
+                  <div class="case-study-col">
+                    <h4>Solution</h4>
+                    <p>{esc(cs["solution"])}</p>
+                    <ul>{s_pts}</ul>
+                  </div>
+                  <div class="case-study-col">
+                    <h4>Impact</h4>
+                    <ul>{i_pts}</ul>
+                  </div>
+                </div>
+              </article>'''
+            )
+        case_studies_block = f'''          <div class="profile-card" data-animate="fade-up">
+            <div class="eyebrow" style="margin-bottom:10px;">ENGINEERING DEEP DIVES</div>
+            <h2>System Case Studies</h2>
+            <div class="case-studies-stack">
+              {"".join(cs_cards)}
+            </div>
+          </div>'''
+
+    features_block = ""
+    if project.get("featureGroups"):
+        fg_boxes = []
+        for fg in project["featureGroups"]:
+            items = "".join(f"<li>{esc(it)}</li>" for it in fg.get("items", []))
+            fg_boxes.append(
+                f'''<div class="feature-group-box">
+                <h3>{esc(fg["title"])}</h3>
+                <ul class="check-list">{items}</ul>
+              </div>'''
+            )
+        features_block = f'''          <div class="profile-card" data-animate="fade-up">
+            <div class="eyebrow" style="margin-bottom:10px;">KEY CAPABILITIES</div>
+            <h2>Key Features</h2>
+            <div class="feature-groups-grid">
+              {"".join(fg_boxes)}
+            </div>
+          </div>'''
+
+    contributions_block = ""
+    if project.get("contributions"):
+        contrib_li = "\n            ".join(f"<li>{esc(c)}</li>" for c in project["contributions"])
+        contributions_block = f'''          <div class="profile-card" data-animate="fade-up">
+            <div class="eyebrow" style="margin-bottom:10px;">ENGINEERING SCOPE</div>
+            <h2>Key Contributions</h2>
+            <ul class="check-list">
+              {contrib_li}
+            </ul>
+          </div>'''
+
+    highlights_sidebar = ""
+    if project.get("highlights"):
+        h_rows = "\n            ".join(
+            f'<li><span>{esc(k)}</span><strong>{esc(v)}</strong></li>'
+            for k, v in project["highlights"].items()
+        )
+        highlights_sidebar = f'''        <div class="profile-card" data-animate="fade-up">
+          <div class="eyebrow" style="margin-bottom:10px;">PROJECT HIGHLIGHTS</div>
+          <h3>System Profile</h3>
+          <ul class="summary-meta-list">
+            {h_rows}
+          </ul>
         </div>'''
 
     contributors_block = ""
@@ -1358,7 +1682,7 @@ def render_project_detail(site: dict, project: dict, team: list) -> str:
           {concept_notice}
           <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> {esc(project["category"])}</div>
           <h1>{esc(project["title"])}<span>.</span></h1>
-          <p class="page-hero-lead">{esc(project["summary"])}</p>
+          <p class="page-hero-lead">{esc(project.get("subtitle") or project["summary"])}</p>
           <div class="page-hero-actions">
             {" ".join(actions)}
           </div>
@@ -1368,7 +1692,7 @@ def render_project_detail(site: dict, project: dict, team: list) -> str:
           <ul class="summary-meta-list">
             <li><span>Classification</span><strong>{esc(project.get("badge", "Project"))}</strong></li>
             <li><span>Category</span><strong>{esc(project["category"])}</strong></li>
-            <li><span>Client</span><strong>{esc(project["client"])}</strong></li>
+            <li><span>Platform</span><strong>{esc(project["client"])}</strong></li>
             <li><span>Core stack</span><strong>{esc(", ".join(project["technologies"][:3]))}</strong></li>
           </ul>
         </div>
@@ -1378,26 +1702,33 @@ def render_project_detail(site: dict, project: dict, team: list) -> str:
     <section class="section section-wrap">
       <div class="project-detail-grid">
         <div>
+{video_section}
 {screenshots_section}
+{overview_block}
           <div class="profile-card" data-animate="fade-up">
             <div class="eyebrow" style="margin-bottom:10px;">THE CHALLENGE</div>
             <h2>Problem statement</h2>
             <p>{esc(project["problem"])}</p>
+            {problem_points_html}
           </div>
           <div class="profile-card" data-animate="fade-up">
             <div class="eyebrow" style="margin-bottom:10px;">ARCHITECTURE &amp; APPROACH</div>
             <h2>Solution blueprint</h2>
             <p>{esc(project["solution"])}</p>
           </div>
+{case_studies_block}
+{features_block}
+{contributions_block}
           <div class="profile-card" data-animate="fade-up">
-            <div class="eyebrow" style="margin-bottom:10px;">OUTCOMES</div>
-            <h2>Scope &amp; notes</h2>
+            <div class="eyebrow" style="margin-bottom:10px;">IMPACT &amp; OUTCOMES</div>
+            <h2>Key outcomes</h2>
             <ul class="check-list">
               {results_li}
             </ul>
           </div>
         </div>
         <aside>
+{highlights_sidebar}
           <div class="profile-card" data-animate="fade-up">
             <div class="eyebrow" style="margin-bottom:10px;">TECHNOLOGIES</div>
             <h3>Tools &amp; stack</h3>
@@ -1409,9 +1740,9 @@ def render_project_detail(site: dict, project: dict, team: list) -> str:
           <div class="profile-card" data-animate="fade-up">
             <div class="eyebrow" style="margin-bottom:10px;">NEXT STEP</div>
             <h3>Need a similar system?</h3>
-            <p style="font-size:14px;color:var(--muted);">We design and ship bespoke software and AI automation tailored to your exact workflow.</p>
+            <p style="font-size:14px;color:var(--muted);">Book a free 30–60 minute consultation or request a custom project scope tailored to your workflow.</p>
             <div style="display:grid;gap:10px;margin-top:16px;">
-              <a class="button button-primary" href="/quote/">Request a custom quote ↗</a>
+              <a class="button button-primary" href="/contact/#booking" data-open-booking>Book a free meeting ↗</a>
               <a class="button button-outline" href="/portfolio/">← Back to portfolio</a>
             </div>
           </div>
@@ -1583,111 +1914,6 @@ def render_about_body(site: dict, team: list) -> str:
 {render_consultation_strip(site)}'''
 
 
-def render_pricing_body(site: dict, services: list) -> str:
-    tiers_html = "\n        ".join(
-        f'''<article class="pricing-card{" is-featured" if t.get("featured") else ""}" data-stagger-item>
-          <span class="pricing-billing">{esc(t["billing"])}</span>
-          <h2 style="font-size:26px;margin:0;">{esc(t["name"])}</h2>
-          <div class="pricing-price">{esc(t["price"])}</div>
-          <p style="font-size:14px;line-height:1.7;margin:0;">{esc(t["summary"])}</p>
-          <ul class="check-list" style="margin:8px 0 12px;">
-            {"".join(f'<li>{esc(feat)}</li>' for feat in t["features"])}
-          </ul>
-          <a class="button {"button-primary" if t.get("featured") else "button-dark"}" style="margin-top:auto;" href="/quote/?package={esc(t["slug"])}">{esc(t["ctaLabel"])} <span>↗</span></a>
-        </article>'''
-        for t in site["pricingTiers"]
-    )
-
-    rate_rows = "\n          ".join(
-        f'''<tr>
-            <td><strong><a href="/services/{esc(s["slug"])}/" style="text-decoration:underline;text-decoration-color:var(--lime-dark);">{esc(s["name"])}</a></strong><br><small style="color:var(--muted);">{esc(s["category"])}</small></td>
-            <td>{esc(", ".join(s["tools"]))}</td>
-            <td><strong>{esc(s["pricing"])}</strong></td>
-            <td><a class="text-link" href="/quote/">Scope <span>↗</span></a></td>
-          </tr>'''
-        for s in services
-    )
-
-    pricing_faqs = "\n          ".join(
-        f'''<details>
-            <summary>{esc(f["q"])}<span>+</span></summary>
-            <p>{esc(f["a"])}</p>
-          </details>'''
-        for f in site["faqs"]
-        if f["category"] in ("Pricing & Delivery", "Support & Ownership")
-    )
-
-    return f'''    <section class="page-hero">
-      <div class="section-wrap">
-        <div data-animate="fade-up">
-          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> TRANSPARENT GBP PRICING</div>
-          <h1>Clear packages.<br><span>Built around ROI.</span></h1>
-          <p class="page-hero-lead">Whether you need a focused Starter automation, an integrated Growth retainer or a bespoke web/app build, every engagement starts with a clear written GBP proposal.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-wrap">
-      <div class="pricing-grid" data-stagger>
-        {tiers_html}
-      </div>
-      <div class="values-grid" style="margin-top:36px;" data-stagger>
-        <article class="value-card" data-stagger-item>
-          <span>01 · TRANSPARENCY</span>
-          <h3>Written GBP Proposals</h3>
-          <p>Every engagement begins with an itemised scope, timeline and milestone breakdown before work commences.</p>
-        </article>
-        <article class="value-card" data-stagger-item>
-          <span>02 · OWNERSHIP</span>
-          <h3>Full Code &amp; Account Ownership</h3>
-          <p>Custom codebases, websites, automations and ad accounts built for your company remain yours upon settlement.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="process-section">
-      <div class="section-wrap section">
-        <div class="section-heading" data-animate="fade-up">
-          <div>
-            <div class="eyebrow">SERVICE-BY-SERVICE RATES</div>
-            <h2>Individual service<br><span>starting prices.</span></h2>
-          </div>
-          <p>Transparent guide rates across all 8 services. Exact quotes depend on integrations, scope and timeline.</p>
-        </div>
-        <div class="rate-table-wrap" data-animate="fade-up">
-          <table class="rate-table">
-            <thead>
-              <tr>
-                <th>Service</th>
-                <th>Core Stack &amp; Tools</th>
-                <th>Guide GBP Pricing</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rate_rows}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq-section" style="background:var(--white);">
-      <div class="section-wrap section faq-layout">
-        <div data-animate="fade-up">
-          <div class="eyebrow">BILLING &amp; OWNERSHIP</div>
-          <h2>Pricing<br><span>questions.</span></h2>
-          <p>Everything you need to know about GBP proposals, contracts and post-launch support.</p>
-        </div>
-        <div class="faq-list" data-animate="fade-up">
-          {pricing_faqs}
-        </div>
-      </div>
-    </section>
-
-{render_consultation_strip(site)}'''
-
-
 def render_process_body(site: dict) -> str:
     timeline_steps = "\n        ".join(
         f'''<div class="timeline-step" data-timeline-step>
@@ -1788,7 +2014,7 @@ def render_faq_body(site: dict) -> str:
         <div data-animate="fade-up">
           <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> FREQUENTLY ASKED QUESTIONS</div>
           <h1>Clear answers,<br><span>no jargon.</span></h1>
-          <p class="page-hero-lead">Answers about working with Eluxo and Shazram Limited (UK), our AI safeguards, GBP pricing, ownership and ongoing maintenance.</p>
+          <p class="page-hero-lead">Answers about working with Eluxo and Shazram Limited (UK), our AI safeguards, project scoping, ownership and ongoing support.</p>
         </div>
       </div>
     </section>
@@ -1915,12 +2141,13 @@ def render_contact_body(site: dict, services: list) -> str:
         </article>
         <article class="value-card" data-stagger-item>
           <span>STEP 02 · DISCOVERY &amp; PROPOSAL</span>
-          <h3>Clear written GBP scope</h3>
-          <p>We arrange a focused 30-minute call if helpful, then deliver a transparent scope, timeline and GBP estimate.</p>
+          <h3>Clear written project scope</h3>
+          <p>Book a free 30–60 minute consultation on our calendar below, then receive a clear written scope, timeline and milestone plan.</p>
         </article>
       </div>
     </section>
 
+{render_booking_section(site)}
 {render_contact_form_section(site, services, dark=True)}'''
 
 
@@ -1929,20 +2156,16 @@ def render_quote_body(site: dict, services: list) -> str:
     service_choices = "\n              ".join(
         f'''<label class="choice-option">
                 <input type="radio" name="service" value="{esc(s["name"])}" required />
-                <span><strong>{esc(s["name"])}</strong><br><small style="color:var(--muted);">{esc(s["pricing"])}</small></span>
+                <span><strong>{esc(s["name"])}</strong><br><small style="color:var(--muted);">{esc(s["navDesc"])}</small></span>
               </label>'''
         for s in services
-    )
-    tier_options = "\n              ".join(
-        f'<option value="{esc(t["name"])} ({esc(t["price"])})">{esc(t["name"])} — {esc(t["price"])}</option>'
-        for t in site["pricingTiers"]
     )
     return f'''    <section class="page-hero">
       <div class="section-wrap">
         <div data-animate="fade-up">
-          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PROJECT QUOTE WIZARD</div>
+          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PROJECT SCOPING WIZARD</div>
           <h1>Scope your project<br>in <span>3 quick steps.</span></h1>
-          <p class="page-hero-lead">Tell us what you want to build, integrate or grow. We will respond with a tailored GBP proposal within one UK working day.</p>
+          <p class="page-hero-lead">Tell us what you want to build, integrate or grow. We will respond with a tailored project proposal within one UK working day.</p>
         </div>
       </div>
     </section>
@@ -1950,7 +2173,7 @@ def render_quote_body(site: dict, services: list) -> str:
     <section class="section section-wrap">
       <div class="quote-wizard" data-quote-wizard data-animate="fade-up">
         <div class="wizard-progress">
-          <div class="wizard-step-pill is-active" data-wizard-pill>1. Service &amp; Package</div>
+          <div class="wizard-step-pill is-active" data-wizard-pill>1. Select Service</div>
           <div class="wizard-step-pill" data-wizard-pill>2. Scope &amp; Timeline</div>
           <div class="wizard-step-pill" data-wizard-pill>3. Your Contact Details</div>
         </div>
@@ -1965,13 +2188,6 @@ def render_quote_body(site: dict, services: list) -> str:
             <div class="choice-grid">
               {service_choices}
             </div>
-            <label style="margin-top:16px;">Preferred package tier
-              <select name="package_tier" required>
-                <option value="" disabled selected>Select a package</option>
-                {tier_options}
-                <option value="Not sure yet">Not sure yet — advise me</option>
-              </select>
-            </label>
             <div class="wizard-nav">
               <span style="font-size:12px;color:var(--muted);">Step 1 of 3</span>
               <button class="button button-primary" type="button" data-wizard-next>Next: Scope &amp; Timeline →</button>
@@ -1979,16 +2195,16 @@ def render_quote_body(site: dict, services: list) -> str:
           </div>
 
           <div class="wizard-panel" data-wizard-panel hidden>
-            <h2 style="font-size:24px;margin:0 0 12px;">Budget, timeline &amp; goals</h2>
+            <h2 style="font-size:24px;margin:0 0 12px;">Project scale, timeline &amp; goals</h2>
             <div class="form-row">
-              <label>Estimated GBP budget
+              <label>Project scale
                 <select name="budget" required>
-                  <option value="" disabled selected>Select budget range</option>
-                  <option>£500 – £1,000</option>
-                  <option>£1,000 – £2,500</option>
-                  <option>£2,500 – £5,000</option>
-                  <option>£5,000+</option>
-                  <option>Monthly retainer (£350 – £1,500+/mo)</option>
+                  <option value="" disabled selected>Select project scale</option>
+                  <option>Focused single workflow / AI bot</option>
+                  <option>Multi-system AI or CRM integration</option>
+                  <option>Full-stack web or mobile product</option>
+                  <option>Ongoing SEO &amp; digital growth partnership</option>
+                  <option>Not sure yet — advise me</option>
                 </select>
               </label>
               <label>Target timeline
@@ -2227,7 +2443,7 @@ def main() -> None:
         }
         render_page(
             rel_path=f"services/{s['slug']}/index.html",
-            title=f"{s['name']} ({s['pricing']}) | Eluxo",
+            title=f"{s['name']} | Eluxo",
             description=s["shortDesc"],
             body_html=render_service_detail(site, s, services, projects),
             site=site,
@@ -2241,7 +2457,7 @@ def main() -> None:
     render_page(
         rel_path="team/index.html",
         title="Our Team & Founder's Message | Eluxo",
-        description="Meet Shahzaib Nisar, Imad Hassan, Arbaz Ahmad and Noor Fatima—the leadership, engineering and growth team behind Eluxo (Shazram Limited).",
+        description="Meet Shahzaib Nisar, Imad Hassan, Ehsan Ul Haq, Arbaz Ahmad, Taeseen and Noor Fatima—the leadership, engineering and growth team behind Eluxo (Shazram Limited).",
         body_html=render_team_index(site, team),
         site=site,
         services=services,
@@ -2306,15 +2522,6 @@ def main() -> None:
             [org_schema],
         ),
         (
-            "pricing/index.html",
-            "/pricing/",
-            "GBP Pricing & Packages | Eluxo",
-            "Transparent GBP packages (Starter from £600, Growth from £1,500/mo, Custom builds) and service starting rates from Eluxo.",
-            [("Home", "/"), ("Pricing", "")],
-            render_pricing_body(site, services),
-            None,
-        ),
-        (
             "process/index.html",
             "/process/",
             "Our Delivery Process | Eluxo",
@@ -2327,7 +2534,7 @@ def main() -> None:
             "faq/index.html",
             "/faq/",
             "Frequently Asked Questions | Eluxo",
-            "Clear answers on working with Eluxo and Shazram Limited (UK), AI safety, GBP pricing, code ownership and ongoing support.",
+            "Clear answers on working with Eluxo and Shazram Limited (UK), AI safety, project scoping, code ownership and ongoing support.",
             [("Home", "/"), ("FAQ", "")],
             render_faq_body(site),
             [
@@ -2352,8 +2559,8 @@ def main() -> None:
         (
             "contact/index.html",
             "/contact/",
-            "Contact Us | Eluxo",
-            "Contact Eluxo (Shazram Limited, Watford, UK) by email, UK phone/WhatsApp or our online enquiry form.",
+            "Contact Us & Free Meeting Booking | Eluxo",
+            "Book a free 30–60 minute consultation or contact Eluxo (Shazram Limited, Watford, UK) by form, email or WhatsApp.",
             [("Home", "/"), ("Contact", "")],
             render_contact_body(site, services),
             [org_schema],
@@ -2361,8 +2568,8 @@ def main() -> None:
         (
             "quote/index.html",
             "/quote/",
-            "Get a Custom GBP Quote | Eluxo",
-            "Use our 3-step project scoping wizard to request a written GBP quote for AI, software or digital growth.",
+            "Get a Custom Project Quote | Eluxo",
+            "Use our 3-step project scoping wizard to request a tailored proposal for AI, software or digital growth.",
             [("Home", "/"), ("Get a Quote", "")],
             render_quote_body(site, services),
             None,
@@ -2434,7 +2641,7 @@ def main() -> None:
         <h2>1. Contracting entity</h2>
         <p>Commercial services advertised under the <strong>{esc(company["name"])}</strong> brand are delivered by <strong>{esc(company["legalName"])}</strong> (Company No. {esc(company["companyNumber"])}, {esc(company["registeredOffice"])}).</p>
         <h2>2. Proposals &amp; scope</h2>
-        <p>Guide prices displayed on this website (including GBP starting prices) are indicative only. Every project is governed by a written Statement of Work or commercial agreement confirming deliverables, milestones, payment schedule and timelines.</p>
+        <p>Every project is governed by a written Statement of Work or commercial agreement confirming deliverables, milestones, payment schedule and timelines.</p>
         <h2>3. Intellectual property</h2>
         <p>Unless agreed otherwise in writing, bespoke code, websites and campaign assets commissioned and paid for in full transfer to the client upon final settlement, excluding pre-existing open-source libraries or third-party licensed tools.</p>
         <h2>4. Governing law</h2>
