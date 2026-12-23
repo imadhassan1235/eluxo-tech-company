@@ -1,6 +1,6 @@
 (() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CONTACT_EMAIL = 'shahzaibnisar23@gmail.com';
+  const CONTACT_EMAIL = 'info@eluxo.co.uk';
   const CONSENT_KEY = 'eluxo_cookie_consent_v1';
 
   // Footer year

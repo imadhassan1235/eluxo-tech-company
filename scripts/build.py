@@ -190,7 +190,7 @@ def render_footer(site: dict, services: list) -> str:
     </div>
 
     <div class="section-wrap footer-legal-strip">
-      <span>{esc(company["legalName"])} · Company No: {esc(company["companyNumber"])} · Registered Office: {esc(company["registeredOffice"])}</span>
+      <span>{esc(company["legalName"])} · Company No: {esc(company["companyNumber"])} · Registered Office: {esc(company["registeredOffice"])} · Sub-Office (Pakistan): {esc(company["pakistanOffice"])}</span>
       <div class="footer-legal-links">
 {legal_links}
         <button type="button" class="text-link" style="background:none;border:0;color:#a3e635;cursor:pointer;padding:0;font-size:12px;" data-cookie-manage>Cookie settings</button>
@@ -1827,6 +1827,7 @@ def render_about_body(site: dict, team: list) -> str:
             <li><span>Incorporated</span><strong>{esc(company["incorporated"])}</strong></li>
             <li><span>Eluxo UK Brand</span><strong>Registered {esc(company["trademarkYear"])}</strong></li>
             <li><span>Registered office</span><strong>55 Loates Lane, Watford, WD17 2PA</strong></li>
+            <li><span>Sub-office (Pakistan)</span><strong>{esc(company["pakistanOffice"])}</strong></li>
           </ul>
         </div>
       </div>
@@ -1841,12 +1842,13 @@ def render_about_body(site: dict, team: list) -> str:
         </div>
         <aside>
           <div class="profile-card" data-animate="fade-up">
-            <div class="eyebrow" style="margin-bottom:10px;">REGISTERED OFFICE</div>
-            <h3>UK Corporate Details</h3>
+            <div class="eyebrow" style="margin-bottom:10px;">OFFICES</div>
+            <h3>UK &amp; Pakistan Offices</h3>
             <p style="font-size:14px;color:var(--muted);line-height:1.75;">
               <strong>{esc(company["legalName"])}</strong><br>
               Company Number: {esc(company["companyNumber"])}<br>
-              {esc(company["registeredOffice"])}<br>
+              <strong>UK Registered Office:</strong> {esc(company["registeredOffice"])}<br>
+              <strong>Sub-Office (Pakistan):</strong> {esc(company["pakistanOffice"])}<br>
               Hours: {esc(company["businessHours"])}
             </p>
           </div>
@@ -2130,6 +2132,11 @@ def render_contact_body(site: dict, services: list) -> str:
           <p>{esc(company["legalName"])} (Co. No. {esc(company["companyNumber"])})</p>
           <p>{esc(company["registeredOffice"])}</p>
           <p style="margin-top:6px;">{esc(company["businessHours"])}</p>
+        </div>
+        <div class="info-card" data-stagger-item>
+          <h3>Sub-Office (Pakistan)</h3>
+          <p>{esc(company["pakistanOffice"])}</p>
+          <p style="margin-top:6px;">Regional operations &amp; engineering office.</p>
         </div>
       </div>
 
@@ -2457,7 +2464,7 @@ def main() -> None:
     render_page(
         rel_path="team/index.html",
         title="Our Team & Founder's Message | Eluxo",
-        description="Meet Shahzaib Nisar, Imad Hassan, Ehsan Ul Haq, Arbaz Ahmad, Taeseen and Noor Fatima—the leadership, engineering and growth team behind Eluxo (Shazram Limited).",
+        description="Meet Shahzaib Nisar, Imad Hassan, Ehsan Ul Haq, Arbaz Ahmad, Toaseen Aziz and Noor Fatima—the leadership, engineering and growth team behind Eluxo (Shazram Limited).",
         body_html=render_team_index(site, team),
         site=site,
         services=services,

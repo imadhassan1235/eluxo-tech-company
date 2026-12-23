@@ -1,7 +1,7 @@
 // Vercel Serverless Function handling Contact, Quote, Careers & Newsletter forms via Resend.
 // Environment variables:
 //   RESEND_API_KEY      (required) - Resend API key
-//   CONTACT_TO_EMAIL    (required) - Destination inbox (e.g. shahzaibnisar23@gmail.com)
+//   CONTACT_TO_EMAIL    (required) - Destination inbox (e.g. info@eluxo.co.uk)
 //   CONTACT_FROM_EMAIL  (optional) - Verified Resend sender (defaults to onboarding@resend.dev)
 //   RATE_LIMIT_MAX      (optional) - Max submissions per IP per 15 mins (default: 5)
 
